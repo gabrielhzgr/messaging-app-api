@@ -6,18 +6,21 @@ import path from "node:path";
 import fs from "node:fs";
 import passport from "passport";
 import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
-//import routes from "./routes/index.js";
-
-import { createServer } from "node:http";
 import { Server } from "socket.io";
-
+import { createServer } from "node:http";
 import prisma from "./lib/prisma.js";
-
 import errors from "./errors/index.js";
+import routes from "./routes/index.js";
+import getChatRoom from "./lib/getChatRoom.js";
 
 const app = express();
-const httpServer = createServer(app);
-const io = new Server(httpServer);
+const server = createServer(app);
+const io = new Server({
+  cors: {
+    origin: [process.env["ORIGIN"]],
+  },
+});
+io.listen(server);
 
 // === logging ===
 app.use(morgan("combined"));
@@ -55,10 +58,23 @@ passport.use(
   }),
 );
 // === Routes ===
+app.use("/api/users", routes.users);
+app.use("/api/messages/", routes.messages);
 
-//app.use("/api/posts", routes.posts);
-//app.use("/api/users", routes.users);
-//app.use("/api/comments", routes.comments);
+// === socket.io ====
+
+io.engine.use((req, res, next) => {
+  const isHandshake = req._query.sid === undefined;
+  if (isHandshake) {
+    passport.authenticate("jwt", { session: false })(req, res, next);
+  } else {
+    next();
+  }
+});
+
+io.on("connection", (socket) => {
+  console.log("A user connected");
+});
 
 // === 404 ===
 app.use((req, res) => {
@@ -77,6 +93,6 @@ app.use((err, req, res, next) => {
 // === Init app ===
 
 const port = process.env.PORT;
-httpServer.listen(port, () => {
-  console.log(`Server is listening at PORT ${port} `);
+server.listen(port, () => {
+  console.log(`Server is listening at http://localhost:${port} `);
 });

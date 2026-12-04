@@ -124,7 +124,30 @@ exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   createdAt: 'createdAt',
   password: 'password',
-  username: 'username'
+  username: 'username',
+  name: 'name',
+  lastName: 'lastName',
+  profilePicUrl: 'profilePicUrl'
+};
+
+exports.Prisma.MessageScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  content: 'content',
+  authorId: 'authorId',
+  recipientId: 'recipientId'
+};
+
+exports.Prisma.GroupMessageScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  content: 'content',
+  authorId: 'authorId',
+  groupId: 'groupId'
+};
+
+exports.Prisma.GroupScalarFieldEnum = {
+  id: 'id'
 };
 
 exports.Prisma.SortOrder = {
@@ -137,9 +160,17 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+
 
 exports.Prisma.ModelName = {
-  User: 'User'
+  User: 'User',
+  Message: 'Message',
+  GroupMessage: 'GroupMessage',
+  Group: 'Group'
 };
 
 /**

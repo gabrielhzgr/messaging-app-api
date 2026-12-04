@@ -1,5 +1,5 @@
 {
-  "name": "prisma-client-85d9045ba04d5efc5224563f369d3ac8817b478dd313a0ef5d34f73daeeda62c",
+  "name": "prisma-client-e723dbb8afa94fa350a7bb3a8266057e8d17de0d9c38255cd2579f5a6cf9107a",
   "main": "index.js",
   "types": "index.d.ts",
   "browser": "default.js",
@@ -91,16 +91,22 @@
     },
     "./sql": {
       "require": {
-        "types": "./sql.d.ts",
-        "node": "./sql.js",
-        "default": "./sql.js"
+        "types": "./sql/index.d.ts",
+        "edge-light": "./sql/index.wasm-compiler-edge.js",
+        "workerd": "./sql/index.wasm-compiler-edge.js",
+        "worker": "./sql/index.wasm-compiler-edge.js",
+        "node": "./sql/index.js",
+        "default": "./sql/index.js"
       },
       "import": {
-        "types": "./sql.d.ts",
-        "node": "./sql.mjs",
-        "default": "./sql.mjs"
+        "types": "./sql/index.d.ts",
+        "edge-light": "./sql/index.wasm-compiler-edge.mjs",
+        "workerd": "./sql/index.wasm-compiler-edge.mjs",
+        "worker": "./sql/index.wasm-compiler-edge.mjs",
+        "node": "./sql/index.mjs",
+        "default": "./sql/index.mjs"
       },
-      "default": "./sql.js"
+      "default": "./sql/index.js"
     },
     "./*": "./*"
   },

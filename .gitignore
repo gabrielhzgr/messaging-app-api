@@ -1,4 +1,5 @@
 .env
 node_modules
 prisma-script.js
-/generated/prisma
+src/generated/prisma
+*-script.js

@@ -5,6 +5,7 @@
 
 generator client {
   provider = "prisma-client-js"
+  previewFeatures = ["typedSql"]
   output   = "../generated/prisma"
 }
 
@@ -17,6 +18,8 @@ model User {
   createdAt         DateTime       @default(now())
   password          String
   username          String         @unique
+  name              String
+  lastName          String?
   profilePicUrl     String?
   messagesSent      Message[]      @relation("author")
   messagesReceived  Message[]      @relation("recipient")
