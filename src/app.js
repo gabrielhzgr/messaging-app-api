@@ -12,6 +12,7 @@ import prisma from "./lib/prisma.js";
 import errors from "./errors/index.js";
 import routes from "./routes/index.js";
 import getChatRoom from "./lib/getChatRoom.js";
+import { useEffect } from "react";
 
 const app = express();
 const server = createServer(app);
@@ -73,7 +74,28 @@ io.engine.use((req, res, next) => {
 });
 
 io.on("connection", (socket) => {
-  console.log("A user connected");
+  let { user } = socket.request;
+
+  socket.on("online", () => {
+    io.emit("online");
+  });
+
+  socket.on("active", (user) => {
+    io.emit("active", user);
+  });
+
+  socket.on("disconnect", () => {
+    socket.emit(`offline_${user.username}`, () => {
+      console.log("User disconnected");
+    });
+
+    socket.emit("offline", user);
+  });
+
+  socket.on("chat", (fromUser, toUsername, message) => {
+    io.emit(toUsername, fromUser, message);
+    io.emit(fromUser.username, fromUser, message);
+  });
 });
 
 // === 404 ===

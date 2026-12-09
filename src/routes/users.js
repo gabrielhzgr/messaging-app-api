@@ -7,18 +7,22 @@ import issueJWT from "../lib/issueJWT.js";
 import errors from "../errors/index.js";
 import multer from "multer";
 import supabase from "../lib/supabase.js";
+import getChatRoom from "../lib/getChatRoom.js";
 
 const router = express.Router();
 
 router.get("/", isAuthenticated, async function (req, res) {
   try {
-    const { user } = req;
     const { username } = req.query;
-    const users = await prisma.user.findMany({
+    let users = await prisma.user.findMany({
       where: { username: { contains: username } },
     });
 
-    res.json(users);
+    users = users.map((user) => {
+      return { ...user, chatid: getChatRoom(user.id, req.user.id) };
+    });
+
+    res.json({ users });
   } catch (err) {
     throw err;
   }
@@ -64,21 +68,23 @@ router.post("/signup", upload.single("profilePic"), async (req, res) => {
       },
     });
 
-    const pathProfilePic = `${crypto.randomUUID()}/${req.file.originalname}`;
+    if (req.file) {
+      const pathProfilePic = `${crypto.randomUUID()}/${req.file.originalname}`;
 
-    await supabase.storage
-      .from("profile-pics")
-      .upload(pathProfilePic, req.file.buffer, {
-        contentType: req.file.mimetype,
+      await supabase.storage
+        .from("profile-pics")
+        .upload(pathProfilePic, req.file.buffer, {
+          contentType: req.file.mimetype,
+        });
+      const profilePicUrl = supabase.storage
+        .from("profile-pics")
+        .getPublicUrl(pathProfilePic);
+
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: { profilePicUrl: profilePicUrl.data.publicUrl },
       });
-    const profilePicUrl = supabase.storage
-      .from("profile-pics")
-      .getPublicUrl(pathProfilePic);
-
-    user = await prisma.user.update({
-      where: { id: user.id },
-      data: { profilePicUrl: profilePicUrl.data.publicUrl },
-    });
+    }
 
     const { token, iat, expiresIn } = issueJWT(user);
     return res.json({ user, token: { token, iat, expiresIn } });
