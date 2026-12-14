@@ -11,12 +11,12 @@ router.get("/", isAuthenticated, async (req, res) => {
   let chats = [];
   let previousChat;
   for (const message of messages) {
-    if (previousChat !== message.chatid) {
+    if (previousChat !== message.chatId) {
       chats.push([message]);
     } else {
       chats[chats.length - 1].push(message);
     }
-    previousChat = message.chat;
+    previousChat = message.chatId;
   }
   res.json({ messages: chats });
 });

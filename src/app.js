@@ -8,9 +8,9 @@ import passport from "passport";
 import { Strategy as JwtStrategy, ExtractJwt } from "passport-jwt";
 import { Server } from "socket.io";
 import { createServer } from "node:http";
-import prisma from "./lib/prisma.js";
 import errors from "./errors/index.js";
 import routes from "./routes/index.js";
+import prisma from "./lib/prisma.js";
 import getChatRoom from "./lib/getChatRoom.js";
 import { useEffect } from "react";
 
@@ -74,27 +74,39 @@ io.engine.use((req, res, next) => {
 });
 
 io.on("connection", (socket) => {
-  let { user } = socket.request;
+  let { username, name, lastName, profilePicUrl } = socket.request.user;
+  let user = { username, name, lastName, profilePicUrl };
 
-  socket.on("online", () => {
-    io.emit("online");
+  io.emit("online"); //ask to all connected sockets who is online
+  io.emit("active", user); //tell all sockets im online
+  socket.on("active", (user) => {
+    io.emit("active", user); //if user asks tell im active
   });
 
-  socket.on("active", (user) => {
-    io.emit("active", user);
+  io.emit(`active_${user.username}`);
+
+  socket.on(`isOnline`, (username) => {
+    io.emit(`online_${username}`);
+  });
+
+  socket.on(`online_${username}`, () => {
+    io.emit(`active_${user.username}`);
   });
 
   socket.on("disconnect", () => {
-    socket.emit(`offline_${user.username}`, () => {
+    io.emit(`offline_${username}`, () => {
       console.log("User disconnected");
     });
 
-    socket.emit("offline", user);
+    io.emit("offline", user);
   });
 
-  socket.on("chat", (fromUser, toUsername, message) => {
-    io.emit(toUsername, fromUser, message);
-    io.emit(fromUser.username, fromUser, message);
+  socket.on("chat", async (fromUser, toUser, message) => {
+    const newMessage = await prisma.message.create({
+      data: { content: message, authorId: fromUser.id, recipientId: toUser.id },
+    });
+    io.emit(toUser.username, fromUser, newMessage);
+    io.emit(fromUser.username, toUser, newMessage);
   });
 });
 

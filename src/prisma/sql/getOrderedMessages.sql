@@ -1,7 +1,7 @@
 WITH grouped_messages AS ( SELECT *, 
 CASE 
-  WHEN "authorId"<"recipientId" THEN "recipientId" ||'yy'|| "authorId"
-  ELSE "authorId" ||'yy'|| "recipientId" 
+  WHEN "authorId"<"recipientId" THEN "recipientId" ||'||'|| "authorId"
+  ELSE "authorId" ||'||'|| "recipientId" 
 END AS "chat"
 FROM "Message"
 WHERE  "authorId"=$1 OR "recipientId"=$1),
@@ -11,9 +11,9 @@ latest_message AS (SELECT * FROM ranked_messages_desc WHERE "rank_newest"=1),
 ranked_latest AS (SELECT *, ROW_NUMBER() OVER(ORDER BY "createdAt" DESC) AS "rank_chat" FROM latest_message)
 SELECT ranked_messages_desc."chat" as "chatId","author"."id"  as "authorId", "author"."name" as "authorName", 
 "author"."lastName"  as "authorLastName", "author"."username" as "authorUsername", "author"."username" as "authorUsername",
-"author"."profilePicUrl" as "authorProfilePicUrl", ranked_messages_desc."content", 
-ranked_messages_desc."createdAt","recipient"."id"  as recipientId, "recipient"."name" as "recipientName", 
-"recipient"."lastName" as "recipientLastName", "recipient"."username" as "recipientUserName",
+"author"."profilePicUrl" as "authorProfilePicUrl", "ranked_messages_desc"."content", 
+"ranked_messages_desc"."createdAt","recipient"."id"  as "recipientId", "recipient"."name" as "recipientName", 
+"recipient"."lastName" as "recipientLastName", "recipient"."username" as "recipientUsername",
 "recipient"."profilePicUrl" as "recipientProfilePicUrl"
 FROM ranked_messages_desc 
 JOIN ranked_latest ON ranked_latest."chat"=ranked_messages_desc."chat"
