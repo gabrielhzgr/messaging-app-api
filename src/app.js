@@ -11,8 +11,7 @@ import { createServer } from "node:http";
 import errors from "./errors/index.js";
 import routes from "./routes/index.js";
 import prisma from "./lib/prisma.js";
-import getChatRoom from "./lib/getChatRoom.js";
-import { useEffect } from "react";
+import { hasAccessPriv } from "./lib/accessPrivRoom.js";
 
 const app = express();
 const server = createServer(app);
@@ -74,39 +73,64 @@ io.engine.use((req, res, next) => {
 });
 
 io.on("connection", (socket) => {
-  let { username, name, lastName, profilePicUrl } = socket.request.user;
-  let user = { username, name, lastName, profilePicUrl };
+  let { id, username, name, lastName, profilePicUrl } = socket.request.user;
+  let user = { id, username, name, lastName, profilePicUrl };
 
-  io.emit("online"); //ask to all connected sockets who is online
-  io.emit("active", user); //tell all sockets im online
+  socket.on("isOnline", () => {
+    io.emit("isOnline");
+  });
+
   socket.on("active", (user) => {
     io.emit("active", user); //if user asks tell im active
   });
 
-  io.emit(`active_${user.username}`);
-
-  socket.on(`isOnline`, (username) => {
-    io.emit(`online_${username}`);
+  socket.on(`isUserOnline`, (id) => {
+    io.emit(`confirmOnline_${id}`);
   });
 
-  socket.on(`online_${username}`, () => {
-    io.emit(`active_${user.username}`);
+  socket.on(`confirmOnline_${user.id}`, () => {
+    io.emit(`active_${user.id}`);
   });
 
   socket.on("disconnect", () => {
-    io.emit(`offline_${username}`, () => {
+    io.emit(`offline_${user.id}`, () => {
+      console.log(user.username);
       console.log("User disconnected");
     });
 
     io.emit("offline", user);
   });
 
-  socket.on("chat", async (fromUser, toUser, message) => {
-    const newMessage = await prisma.message.create({
-      data: { content: message, authorId: fromUser.id, recipientId: toUser.id },
-    });
-    io.emit(toUser.username, fromUser, newMessage);
-    io.emit(fromUser.username, toUser, newMessage);
+  socket.on("joinPriv", (chatId) => {
+    if (hasAccessPriv(chatId, socket.request.user.id)) {
+      socket.join(chatId);
+    }
+  });
+
+  socket.on("chat", async (chatId, fromUser, toUser, message) => {
+    if (hasAccessPriv(chatId, socket.request.user.id)) {
+      const newMessage = await prisma.message.create({
+        data: {
+          content: message,
+          authorId: fromUser.id,
+          recipientId: toUser.id,
+        },
+      });
+
+      socket.join(chatId);
+
+      const sockets = await io.in(chatId).fetchSockets();
+
+      if (sockets.length == 1) {
+        for (const socket of sockets) {
+          if (socket.request.user.id == toUser.id) {
+            socket.join(chatId);
+          }
+        }
+      }
+
+      io.to(chatId).emit("chat", chatId, fromUser, toUser, newMessage);
+    }
   });
 });
 
