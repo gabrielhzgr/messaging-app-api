@@ -4,7 +4,7 @@
   "description": "",
   "main": "src/app.js",
   "scripts": {
-    "build": "npx prisma generate; npx prisma generate --sql",
+    "build": "node createKeyPair.js; npx prisma generate; npx prisma generate --sql",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
