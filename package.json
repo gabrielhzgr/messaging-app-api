@@ -24,7 +24,7 @@
     "@aws-sdk/s3-request-presigner": "^3.1178.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@supabase/supabase-js": "^2.119.2",
+    "@supabase/supabase-js": "^2.121.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.11.0",
     "cors": "^2.8.6",

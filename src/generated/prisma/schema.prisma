@@ -14,17 +14,15 @@ datasource db {
 }
 
 model User {
-  id                String         @id @default(uuid())
-  createdAt         DateTime       @default(now())
-  password          String
-  username          String         @unique
-  name              String
-  lastName          String?
-  profilePicUrl     String?
-  messagesSent      Message[]      @relation("author")
-  messagesReceived  Message[]      @relation("recipient")
-  groups            Group[]
-  groupMessagesSent GroupMessage[]
+  id               String    @id @default(uuid())
+  createdAt        DateTime  @default(now())
+  password         String
+  username         String    @unique
+  name             String
+  lastName         String?
+  profilePicUrl    String?
+  messagesSent     Message[] @relation("author")
+  messagesReceived Message[] @relation("recipient")
 }
 
 model Message {
@@ -35,20 +33,10 @@ model Message {
   authorId    String
   recipient   User     @relation(name: "recipient", fields: [recipientId], references: [id])
   recipientId String
+  kind        Kind     @default(TEXT)
 }
 
-model GroupMessage {
-  id        String   @id @default(uuid())
-  createdAt DateTime @default(now())
-  content   String
-  author    User     @relation(fields: [authorId], references: [id])
-  authorId  String
-  group     Group    @relation(fields: [groupId], references: [id])
-  groupId   String
-}
-
-model Group {
-  id            String         @id @default(uuid())
-  users         User[]
-  gruopMessages GroupMessage[]
+enum Kind {
+  IMAGE
+  TEXT
 }

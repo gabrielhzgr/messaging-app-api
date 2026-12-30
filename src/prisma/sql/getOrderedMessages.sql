@@ -1,7 +1,7 @@
 WITH grouped_messages AS ( SELECT *, 
 CASE 
-  WHEN "authorId"<"recipientId" THEN "recipientId" ||'||'|| "authorId"
-  ELSE "authorId" ||'||'|| "recipientId" 
+  WHEN "authorId"<"recipientId" THEN "authorId"||'||'||"recipientId"  
+  ELSE "recipientId" ||'||'|| "authorId" 
 END AS "chat"
 FROM "Message"
 WHERE  "authorId"=$1 OR "recipientId"=$1),
@@ -14,7 +14,7 @@ SELECT ranked_messages_desc."chat" as "chatId","author"."id"  as "authorId", "au
 "author"."profilePicUrl" as "authorProfilePicUrl", "ranked_messages_desc"."content", 
 "ranked_messages_desc"."createdAt","recipient"."id"  as "recipientId", "recipient"."name" as "recipientName", 
 "recipient"."lastName" as "recipientLastName", "recipient"."username" as "recipientUsername",
-"recipient"."profilePicUrl" as "recipientProfilePicUrl"
+"recipient"."profilePicUrl" as "recipientProfilePicUrl", "ranked_messages_desc"."kind" as "kind", "ranked_messages_desc"."id" as "id"
 FROM ranked_messages_desc 
 JOIN ranked_latest ON ranked_latest."chat"=ranked_messages_desc."chat"
 JOIN "User" AS "author" ON ranked_messages_desc."authorId" = "author"."id"

@@ -1,0 +1,2 @@
+SELECT "User"."id","User".name, "User"."lastName", "User"."profilePicUrl", "User"."profilePicUrl"
+from "User" where "User"."name" LIKE '%$1%' OR "User"."lastName" LIKE '%$1%' OR "User"."username" LIKE '%$1%';

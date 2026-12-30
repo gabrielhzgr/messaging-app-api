@@ -23,16 +23,23 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Message = $Result.DefaultSelection<Prisma.$MessagePayload>
+
 /**
- * Model GroupMessage
- * 
+ * Enums
  */
-export type GroupMessage = $Result.DefaultSelection<Prisma.$GroupMessagePayload>
-/**
- * Model Group
- * 
- */
-export type Group = $Result.DefaultSelection<Prisma.$GroupPayload>
+export namespace $Enums {
+  export const Kind: {
+  IMAGE: 'IMAGE',
+  TEXT: 'TEXT'
+};
+
+export type Kind = (typeof Kind)[keyof typeof Kind]
+
+}
+
+export type Kind = $Enums.Kind
+
+export const Kind: typeof $Enums.Kind
 
 /**
  * ##  Prisma Client ʲˢ
@@ -184,26 +191,6 @@ export class PrismaClient<
     * ```
     */
   get message(): Prisma.MessageDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.groupMessage`: Exposes CRUD operations for the **GroupMessage** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more GroupMessages
-    * const groupMessages = await prisma.groupMessage.findMany()
-    * ```
-    */
-  get groupMessage(): Prisma.GroupMessageDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.group`: Exposes CRUD operations for the **Group** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Groups
-    * const groups = await prisma.group.findMany()
-    * ```
-    */
-  get group(): Prisma.GroupDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -652,9 +639,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
-    Message: 'Message',
-    GroupMessage: 'GroupMessage',
-    Group: 'Group'
+    Message: 'Message'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -670,7 +655,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "message" | "groupMessage" | "group"
+      modelProps: "user" | "message"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -822,154 +807,6 @@ export namespace Prisma {
           }
         }
       }
-      GroupMessage: {
-        payload: Prisma.$GroupMessagePayload<ExtArgs>
-        fields: Prisma.GroupMessageFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.GroupMessageFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.GroupMessageFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>
-          }
-          findFirst: {
-            args: Prisma.GroupMessageFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.GroupMessageFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>
-          }
-          findMany: {
-            args: Prisma.GroupMessageFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>[]
-          }
-          create: {
-            args: Prisma.GroupMessageCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>
-          }
-          createMany: {
-            args: Prisma.GroupMessageCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.GroupMessageCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>[]
-          }
-          delete: {
-            args: Prisma.GroupMessageDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>
-          }
-          update: {
-            args: Prisma.GroupMessageUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>
-          }
-          deleteMany: {
-            args: Prisma.GroupMessageDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.GroupMessageUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.GroupMessageUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>[]
-          }
-          upsert: {
-            args: Prisma.GroupMessageUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupMessagePayload>
-          }
-          aggregate: {
-            args: Prisma.GroupMessageAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateGroupMessage>
-          }
-          groupBy: {
-            args: Prisma.GroupMessageGroupByArgs<ExtArgs>
-            result: $Utils.Optional<GroupMessageGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.GroupMessageCountArgs<ExtArgs>
-            result: $Utils.Optional<GroupMessageCountAggregateOutputType> | number
-          }
-        }
-      }
-      Group: {
-        payload: Prisma.$GroupPayload<ExtArgs>
-        fields: Prisma.GroupFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.GroupFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.GroupFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>
-          }
-          findFirst: {
-            args: Prisma.GroupFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.GroupFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>
-          }
-          findMany: {
-            args: Prisma.GroupFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>[]
-          }
-          create: {
-            args: Prisma.GroupCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>
-          }
-          createMany: {
-            args: Prisma.GroupCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.GroupCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>[]
-          }
-          delete: {
-            args: Prisma.GroupDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>
-          }
-          update: {
-            args: Prisma.GroupUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>
-          }
-          deleteMany: {
-            args: Prisma.GroupDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.GroupUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.GroupUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>[]
-          }
-          upsert: {
-            args: Prisma.GroupUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GroupPayload>
-          }
-          aggregate: {
-            args: Prisma.GroupAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateGroup>
-          }
-          groupBy: {
-            args: Prisma.GroupGroupByArgs<ExtArgs>
-            result: $Utils.Optional<GroupGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.GroupCountArgs<ExtArgs>
-            result: $Utils.Optional<GroupCountAggregateOutputType> | number
-          }
-        }
-      }
     }
   } & {
     other: {
@@ -1099,8 +936,6 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     message?: MessageOmit
-    groupMessage?: GroupMessageOmit
-    group?: GroupOmit
   }
 
   /* Types for Logging */
@@ -1183,15 +1018,11 @@ export namespace Prisma {
   export type UserCountOutputType = {
     messagesSent: number
     messagesReceived: number
-    groups: number
-    groupMessagesSent: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messagesSent?: boolean | UserCountOutputTypeCountMessagesSentArgs
     messagesReceived?: boolean | UserCountOutputTypeCountMessagesReceivedArgs
-    groups?: boolean | UserCountOutputTypeCountGroupsArgs
-    groupMessagesSent?: boolean | UserCountOutputTypeCountGroupMessagesSentArgs
   }
 
   // Custom InputTypes
@@ -1217,60 +1048,6 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountMessagesReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MessageWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
-  export type UserCountOutputTypeCountGroupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GroupWhereInput
-  }
-
-  /**
-   * UserCountOutputType without action
-   */
-  export type UserCountOutputTypeCountGroupMessagesSentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GroupMessageWhereInput
-  }
-
-
-  /**
-   * Count Type GroupCountOutputType
-   */
-
-  export type GroupCountOutputType = {
-    users: number
-    gruopMessages: number
-  }
-
-  export type GroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    users?: boolean | GroupCountOutputTypeCountUsersArgs
-    gruopMessages?: boolean | GroupCountOutputTypeCountGruopMessagesArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * GroupCountOutputType without action
-   */
-  export type GroupCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupCountOutputType
-     */
-    select?: GroupCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * GroupCountOutputType without action
-   */
-  export type GroupCountOutputTypeCountUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UserWhereInput
-  }
-
-  /**
-   * GroupCountOutputType without action
-   */
-  export type GroupCountOutputTypeCountGruopMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GroupMessageWhereInput
   }
 
 
@@ -1460,8 +1237,6 @@ export namespace Prisma {
     profilePicUrl?: boolean
     messagesSent?: boolean | User$messagesSentArgs<ExtArgs>
     messagesReceived?: boolean | User$messagesReceivedArgs<ExtArgs>
-    groups?: boolean | User$groupsArgs<ExtArgs>
-    groupMessagesSent?: boolean | User$groupMessagesSentArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1499,8 +1274,6 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messagesSent?: boolean | User$messagesSentArgs<ExtArgs>
     messagesReceived?: boolean | User$messagesReceivedArgs<ExtArgs>
-    groups?: boolean | User$groupsArgs<ExtArgs>
-    groupMessagesSent?: boolean | User$groupMessagesSentArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1511,8 +1284,6 @@ export namespace Prisma {
     objects: {
       messagesSent: Prisma.$MessagePayload<ExtArgs>[]
       messagesReceived: Prisma.$MessagePayload<ExtArgs>[]
-      groups: Prisma.$GroupPayload<ExtArgs>[]
-      groupMessagesSent: Prisma.$GroupMessagePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -1918,8 +1689,6 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     messagesSent<T extends User$messagesSentArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     messagesReceived<T extends User$messagesReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    groups<T extends User$groupsArgs<ExtArgs> = {}>(args?: Subset<T, User$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    groupMessagesSent<T extends User$groupMessagesSentArgs<ExtArgs> = {}>(args?: Subset<T, User$groupMessagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2397,54 +2166,6 @@ export namespace Prisma {
   }
 
   /**
-   * User.groups
-   */
-  export type User$groupsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    where?: GroupWhereInput
-    orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
-    cursor?: GroupWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
-  }
-
-  /**
-   * User.groupMessagesSent
-   */
-  export type User$groupMessagesSentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    where?: GroupMessageWhereInput
-    orderBy?: GroupMessageOrderByWithRelationInput | GroupMessageOrderByWithRelationInput[]
-    cursor?: GroupMessageWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: GroupMessageScalarFieldEnum | GroupMessageScalarFieldEnum[]
-  }
-
-  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2479,6 +2200,7 @@ export namespace Prisma {
     content: string | null
     authorId: string | null
     recipientId: string | null
+    kind: $Enums.Kind | null
   }
 
   export type MessageMaxAggregateOutputType = {
@@ -2487,6 +2209,7 @@ export namespace Prisma {
     content: string | null
     authorId: string | null
     recipientId: string | null
+    kind: $Enums.Kind | null
   }
 
   export type MessageCountAggregateOutputType = {
@@ -2495,6 +2218,7 @@ export namespace Prisma {
     content: number
     authorId: number
     recipientId: number
+    kind: number
     _all: number
   }
 
@@ -2505,6 +2229,7 @@ export namespace Prisma {
     content?: true
     authorId?: true
     recipientId?: true
+    kind?: true
   }
 
   export type MessageMaxAggregateInputType = {
@@ -2513,6 +2238,7 @@ export namespace Prisma {
     content?: true
     authorId?: true
     recipientId?: true
+    kind?: true
   }
 
   export type MessageCountAggregateInputType = {
@@ -2521,6 +2247,7 @@ export namespace Prisma {
     content?: true
     authorId?: true
     recipientId?: true
+    kind?: true
     _all?: true
   }
 
@@ -2602,6 +2329,7 @@ export namespace Prisma {
     content: string
     authorId: string
     recipientId: string
+    kind: $Enums.Kind
     _count: MessageCountAggregateOutputType | null
     _min: MessageMinAggregateOutputType | null
     _max: MessageMaxAggregateOutputType | null
@@ -2627,6 +2355,7 @@ export namespace Prisma {
     content?: boolean
     authorId?: boolean
     recipientId?: boolean
+    kind?: boolean
     author?: boolean | UserDefaultArgs<ExtArgs>
     recipient?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["message"]>
@@ -2637,6 +2366,7 @@ export namespace Prisma {
     content?: boolean
     authorId?: boolean
     recipientId?: boolean
+    kind?: boolean
     author?: boolean | UserDefaultArgs<ExtArgs>
     recipient?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["message"]>
@@ -2647,6 +2377,7 @@ export namespace Prisma {
     content?: boolean
     authorId?: boolean
     recipientId?: boolean
+    kind?: boolean
     author?: boolean | UserDefaultArgs<ExtArgs>
     recipient?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["message"]>
@@ -2657,9 +2388,10 @@ export namespace Prisma {
     content?: boolean
     authorId?: boolean
     recipientId?: boolean
+    kind?: boolean
   }
 
-  export type MessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "content" | "authorId" | "recipientId", ExtArgs["result"]["message"]>
+  export type MessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "content" | "authorId" | "recipientId" | "kind", ExtArgs["result"]["message"]>
   export type MessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     author?: boolean | UserDefaultArgs<ExtArgs>
     recipient?: boolean | UserDefaultArgs<ExtArgs>
@@ -2685,6 +2417,7 @@ export namespace Prisma {
       content: string
       authorId: string
       recipientId: string
+      kind: $Enums.Kind
     }, ExtArgs["result"]["message"]>
     composites: {}
   }
@@ -3115,6 +2848,7 @@ export namespace Prisma {
     readonly content: FieldRef<"Message", 'String'>
     readonly authorId: FieldRef<"Message", 'String'>
     readonly recipientId: FieldRef<"Message", 'String'>
+    readonly kind: FieldRef<"Message", 'Kind'>
   }
     
 
@@ -3535,2128 +3269,6 @@ export namespace Prisma {
 
 
   /**
-   * Model GroupMessage
-   */
-
-  export type AggregateGroupMessage = {
-    _count: GroupMessageCountAggregateOutputType | null
-    _min: GroupMessageMinAggregateOutputType | null
-    _max: GroupMessageMaxAggregateOutputType | null
-  }
-
-  export type GroupMessageMinAggregateOutputType = {
-    id: string | null
-    createdAt: Date | null
-    content: string | null
-    authorId: string | null
-    groupId: string | null
-  }
-
-  export type GroupMessageMaxAggregateOutputType = {
-    id: string | null
-    createdAt: Date | null
-    content: string | null
-    authorId: string | null
-    groupId: string | null
-  }
-
-  export type GroupMessageCountAggregateOutputType = {
-    id: number
-    createdAt: number
-    content: number
-    authorId: number
-    groupId: number
-    _all: number
-  }
-
-
-  export type GroupMessageMinAggregateInputType = {
-    id?: true
-    createdAt?: true
-    content?: true
-    authorId?: true
-    groupId?: true
-  }
-
-  export type GroupMessageMaxAggregateInputType = {
-    id?: true
-    createdAt?: true
-    content?: true
-    authorId?: true
-    groupId?: true
-  }
-
-  export type GroupMessageCountAggregateInputType = {
-    id?: true
-    createdAt?: true
-    content?: true
-    authorId?: true
-    groupId?: true
-    _all?: true
-  }
-
-  export type GroupMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which GroupMessage to aggregate.
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GroupMessages to fetch.
-     */
-    orderBy?: GroupMessageOrderByWithRelationInput | GroupMessageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: GroupMessageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GroupMessages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GroupMessages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned GroupMessages
-    **/
-    _count?: true | GroupMessageCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: GroupMessageMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: GroupMessageMaxAggregateInputType
-  }
-
-  export type GetGroupMessageAggregateType<T extends GroupMessageAggregateArgs> = {
-        [P in keyof T & keyof AggregateGroupMessage]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateGroupMessage[P]>
-      : GetScalarType<T[P], AggregateGroupMessage[P]>
-  }
-
-
-
-
-  export type GroupMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GroupMessageWhereInput
-    orderBy?: GroupMessageOrderByWithAggregationInput | GroupMessageOrderByWithAggregationInput[]
-    by: GroupMessageScalarFieldEnum[] | GroupMessageScalarFieldEnum
-    having?: GroupMessageScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: GroupMessageCountAggregateInputType | true
-    _min?: GroupMessageMinAggregateInputType
-    _max?: GroupMessageMaxAggregateInputType
-  }
-
-  export type GroupMessageGroupByOutputType = {
-    id: string
-    createdAt: Date
-    content: string
-    authorId: string
-    groupId: string
-    _count: GroupMessageCountAggregateOutputType | null
-    _min: GroupMessageMinAggregateOutputType | null
-    _max: GroupMessageMaxAggregateOutputType | null
-  }
-
-  type GetGroupMessageGroupByPayload<T extends GroupMessageGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<GroupMessageGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof GroupMessageGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], GroupMessageGroupByOutputType[P]>
-            : GetScalarType<T[P], GroupMessageGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type GroupMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    createdAt?: boolean
-    content?: boolean
-    authorId?: boolean
-    groupId?: boolean
-    author?: boolean | UserDefaultArgs<ExtArgs>
-    group?: boolean | GroupDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["groupMessage"]>
-
-  export type GroupMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    createdAt?: boolean
-    content?: boolean
-    authorId?: boolean
-    groupId?: boolean
-    author?: boolean | UserDefaultArgs<ExtArgs>
-    group?: boolean | GroupDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["groupMessage"]>
-
-  export type GroupMessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    createdAt?: boolean
-    content?: boolean
-    authorId?: boolean
-    groupId?: boolean
-    author?: boolean | UserDefaultArgs<ExtArgs>
-    group?: boolean | GroupDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["groupMessage"]>
-
-  export type GroupMessageSelectScalar = {
-    id?: boolean
-    createdAt?: boolean
-    content?: boolean
-    authorId?: boolean
-    groupId?: boolean
-  }
-
-  export type GroupMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "content" | "authorId" | "groupId", ExtArgs["result"]["groupMessage"]>
-  export type GroupMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    author?: boolean | UserDefaultArgs<ExtArgs>
-    group?: boolean | GroupDefaultArgs<ExtArgs>
-  }
-  export type GroupMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    author?: boolean | UserDefaultArgs<ExtArgs>
-    group?: boolean | GroupDefaultArgs<ExtArgs>
-  }
-  export type GroupMessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    author?: boolean | UserDefaultArgs<ExtArgs>
-    group?: boolean | GroupDefaultArgs<ExtArgs>
-  }
-
-  export type $GroupMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "GroupMessage"
-    objects: {
-      author: Prisma.$UserPayload<ExtArgs>
-      group: Prisma.$GroupPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      createdAt: Date
-      content: string
-      authorId: string
-      groupId: string
-    }, ExtArgs["result"]["groupMessage"]>
-    composites: {}
-  }
-
-  type GroupMessageGetPayload<S extends boolean | null | undefined | GroupMessageDefaultArgs> = $Result.GetResult<Prisma.$GroupMessagePayload, S>
-
-  type GroupMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<GroupMessageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: GroupMessageCountAggregateInputType | true
-    }
-
-  export interface GroupMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GroupMessage'], meta: { name: 'GroupMessage' } }
-    /**
-     * Find zero or one GroupMessage that matches the filter.
-     * @param {GroupMessageFindUniqueArgs} args - Arguments to find a GroupMessage
-     * @example
-     * // Get one GroupMessage
-     * const groupMessage = await prisma.groupMessage.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends GroupMessageFindUniqueArgs>(args: SelectSubset<T, GroupMessageFindUniqueArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one GroupMessage that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {GroupMessageFindUniqueOrThrowArgs} args - Arguments to find a GroupMessage
-     * @example
-     * // Get one GroupMessage
-     * const groupMessage = await prisma.groupMessage.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends GroupMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, GroupMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first GroupMessage that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageFindFirstArgs} args - Arguments to find a GroupMessage
-     * @example
-     * // Get one GroupMessage
-     * const groupMessage = await prisma.groupMessage.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends GroupMessageFindFirstArgs>(args?: SelectSubset<T, GroupMessageFindFirstArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first GroupMessage that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageFindFirstOrThrowArgs} args - Arguments to find a GroupMessage
-     * @example
-     * // Get one GroupMessage
-     * const groupMessage = await prisma.groupMessage.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends GroupMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, GroupMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more GroupMessages that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all GroupMessages
-     * const groupMessages = await prisma.groupMessage.findMany()
-     * 
-     * // Get first 10 GroupMessages
-     * const groupMessages = await prisma.groupMessage.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const groupMessageWithIdOnly = await prisma.groupMessage.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends GroupMessageFindManyArgs>(args?: SelectSubset<T, GroupMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a GroupMessage.
-     * @param {GroupMessageCreateArgs} args - Arguments to create a GroupMessage.
-     * @example
-     * // Create one GroupMessage
-     * const GroupMessage = await prisma.groupMessage.create({
-     *   data: {
-     *     // ... data to create a GroupMessage
-     *   }
-     * })
-     * 
-     */
-    create<T extends GroupMessageCreateArgs>(args: SelectSubset<T, GroupMessageCreateArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many GroupMessages.
-     * @param {GroupMessageCreateManyArgs} args - Arguments to create many GroupMessages.
-     * @example
-     * // Create many GroupMessages
-     * const groupMessage = await prisma.groupMessage.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends GroupMessageCreateManyArgs>(args?: SelectSubset<T, GroupMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many GroupMessages and returns the data saved in the database.
-     * @param {GroupMessageCreateManyAndReturnArgs} args - Arguments to create many GroupMessages.
-     * @example
-     * // Create many GroupMessages
-     * const groupMessage = await prisma.groupMessage.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many GroupMessages and only return the `id`
-     * const groupMessageWithIdOnly = await prisma.groupMessage.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends GroupMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, GroupMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a GroupMessage.
-     * @param {GroupMessageDeleteArgs} args - Arguments to delete one GroupMessage.
-     * @example
-     * // Delete one GroupMessage
-     * const GroupMessage = await prisma.groupMessage.delete({
-     *   where: {
-     *     // ... filter to delete one GroupMessage
-     *   }
-     * })
-     * 
-     */
-    delete<T extends GroupMessageDeleteArgs>(args: SelectSubset<T, GroupMessageDeleteArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one GroupMessage.
-     * @param {GroupMessageUpdateArgs} args - Arguments to update one GroupMessage.
-     * @example
-     * // Update one GroupMessage
-     * const groupMessage = await prisma.groupMessage.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends GroupMessageUpdateArgs>(args: SelectSubset<T, GroupMessageUpdateArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more GroupMessages.
-     * @param {GroupMessageDeleteManyArgs} args - Arguments to filter GroupMessages to delete.
-     * @example
-     * // Delete a few GroupMessages
-     * const { count } = await prisma.groupMessage.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends GroupMessageDeleteManyArgs>(args?: SelectSubset<T, GroupMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more GroupMessages.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many GroupMessages
-     * const groupMessage = await prisma.groupMessage.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends GroupMessageUpdateManyArgs>(args: SelectSubset<T, GroupMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more GroupMessages and returns the data updated in the database.
-     * @param {GroupMessageUpdateManyAndReturnArgs} args - Arguments to update many GroupMessages.
-     * @example
-     * // Update many GroupMessages
-     * const groupMessage = await prisma.groupMessage.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more GroupMessages and only return the `id`
-     * const groupMessageWithIdOnly = await prisma.groupMessage.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends GroupMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, GroupMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one GroupMessage.
-     * @param {GroupMessageUpsertArgs} args - Arguments to update or create a GroupMessage.
-     * @example
-     * // Update or create a GroupMessage
-     * const groupMessage = await prisma.groupMessage.upsert({
-     *   create: {
-     *     // ... data to create a GroupMessage
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the GroupMessage we want to update
-     *   }
-     * })
-     */
-    upsert<T extends GroupMessageUpsertArgs>(args: SelectSubset<T, GroupMessageUpsertArgs<ExtArgs>>): Prisma__GroupMessageClient<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of GroupMessages.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageCountArgs} args - Arguments to filter GroupMessages to count.
-     * @example
-     * // Count the number of GroupMessages
-     * const count = await prisma.groupMessage.count({
-     *   where: {
-     *     // ... the filter for the GroupMessages we want to count
-     *   }
-     * })
-    **/
-    count<T extends GroupMessageCountArgs>(
-      args?: Subset<T, GroupMessageCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], GroupMessageCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a GroupMessage.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends GroupMessageAggregateArgs>(args: Subset<T, GroupMessageAggregateArgs>): Prisma.PrismaPromise<GetGroupMessageAggregateType<T>>
-
-    /**
-     * Group by GroupMessage.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupMessageGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends GroupMessageGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: GroupMessageGroupByArgs['orderBy'] }
-        : { orderBy?: GroupMessageGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, GroupMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGroupMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the GroupMessage model
-   */
-  readonly fields: GroupMessageFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for GroupMessage.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__GroupMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    author<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    group<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the GroupMessage model
-   */
-  interface GroupMessageFieldRefs {
-    readonly id: FieldRef<"GroupMessage", 'String'>
-    readonly createdAt: FieldRef<"GroupMessage", 'DateTime'>
-    readonly content: FieldRef<"GroupMessage", 'String'>
-    readonly authorId: FieldRef<"GroupMessage", 'String'>
-    readonly groupId: FieldRef<"GroupMessage", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * GroupMessage findUnique
-   */
-  export type GroupMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * Filter, which GroupMessage to fetch.
-     */
-    where: GroupMessageWhereUniqueInput
-  }
-
-  /**
-   * GroupMessage findUniqueOrThrow
-   */
-  export type GroupMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * Filter, which GroupMessage to fetch.
-     */
-    where: GroupMessageWhereUniqueInput
-  }
-
-  /**
-   * GroupMessage findFirst
-   */
-  export type GroupMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * Filter, which GroupMessage to fetch.
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GroupMessages to fetch.
-     */
-    orderBy?: GroupMessageOrderByWithRelationInput | GroupMessageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for GroupMessages.
-     */
-    cursor?: GroupMessageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GroupMessages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GroupMessages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GroupMessages.
-     */
-    distinct?: GroupMessageScalarFieldEnum | GroupMessageScalarFieldEnum[]
-  }
-
-  /**
-   * GroupMessage findFirstOrThrow
-   */
-  export type GroupMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * Filter, which GroupMessage to fetch.
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GroupMessages to fetch.
-     */
-    orderBy?: GroupMessageOrderByWithRelationInput | GroupMessageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for GroupMessages.
-     */
-    cursor?: GroupMessageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GroupMessages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GroupMessages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GroupMessages.
-     */
-    distinct?: GroupMessageScalarFieldEnum | GroupMessageScalarFieldEnum[]
-  }
-
-  /**
-   * GroupMessage findMany
-   */
-  export type GroupMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * Filter, which GroupMessages to fetch.
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of GroupMessages to fetch.
-     */
-    orderBy?: GroupMessageOrderByWithRelationInput | GroupMessageOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing GroupMessages.
-     */
-    cursor?: GroupMessageWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` GroupMessages from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` GroupMessages.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of GroupMessages.
-     */
-    distinct?: GroupMessageScalarFieldEnum | GroupMessageScalarFieldEnum[]
-  }
-
-  /**
-   * GroupMessage create
-   */
-  export type GroupMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * The data needed to create a GroupMessage.
-     */
-    data: XOR<GroupMessageCreateInput, GroupMessageUncheckedCreateInput>
-  }
-
-  /**
-   * GroupMessage createMany
-   */
-  export type GroupMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many GroupMessages.
-     */
-    data: GroupMessageCreateManyInput | GroupMessageCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * GroupMessage createManyAndReturn
-   */
-  export type GroupMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * The data used to create many GroupMessages.
-     */
-    data: GroupMessageCreateManyInput | GroupMessageCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * GroupMessage update
-   */
-  export type GroupMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * The data needed to update a GroupMessage.
-     */
-    data: XOR<GroupMessageUpdateInput, GroupMessageUncheckedUpdateInput>
-    /**
-     * Choose, which GroupMessage to update.
-     */
-    where: GroupMessageWhereUniqueInput
-  }
-
-  /**
-   * GroupMessage updateMany
-   */
-  export type GroupMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update GroupMessages.
-     */
-    data: XOR<GroupMessageUpdateManyMutationInput, GroupMessageUncheckedUpdateManyInput>
-    /**
-     * Filter which GroupMessages to update
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * Limit how many GroupMessages to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * GroupMessage updateManyAndReturn
-   */
-  export type GroupMessageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * The data used to update GroupMessages.
-     */
-    data: XOR<GroupMessageUpdateManyMutationInput, GroupMessageUncheckedUpdateManyInput>
-    /**
-     * Filter which GroupMessages to update
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * Limit how many GroupMessages to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * GroupMessage upsert
-   */
-  export type GroupMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * The filter to search for the GroupMessage to update in case it exists.
-     */
-    where: GroupMessageWhereUniqueInput
-    /**
-     * In case the GroupMessage found by the `where` argument doesn't exist, create a new GroupMessage with this data.
-     */
-    create: XOR<GroupMessageCreateInput, GroupMessageUncheckedCreateInput>
-    /**
-     * In case the GroupMessage was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<GroupMessageUpdateInput, GroupMessageUncheckedUpdateInput>
-  }
-
-  /**
-   * GroupMessage delete
-   */
-  export type GroupMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    /**
-     * Filter which GroupMessage to delete.
-     */
-    where: GroupMessageWhereUniqueInput
-  }
-
-  /**
-   * GroupMessage deleteMany
-   */
-  export type GroupMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which GroupMessages to delete
-     */
-    where?: GroupMessageWhereInput
-    /**
-     * Limit how many GroupMessages to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * GroupMessage without action
-   */
-  export type GroupMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model Group
-   */
-
-  export type AggregateGroup = {
-    _count: GroupCountAggregateOutputType | null
-    _min: GroupMinAggregateOutputType | null
-    _max: GroupMaxAggregateOutputType | null
-  }
-
-  export type GroupMinAggregateOutputType = {
-    id: string | null
-  }
-
-  export type GroupMaxAggregateOutputType = {
-    id: string | null
-  }
-
-  export type GroupCountAggregateOutputType = {
-    id: number
-    _all: number
-  }
-
-
-  export type GroupMinAggregateInputType = {
-    id?: true
-  }
-
-  export type GroupMaxAggregateInputType = {
-    id?: true
-  }
-
-  export type GroupCountAggregateInputType = {
-    id?: true
-    _all?: true
-  }
-
-  export type GroupAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Group to aggregate.
-     */
-    where?: GroupWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Groups to fetch.
-     */
-    orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: GroupWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Groups from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Groups.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Groups
-    **/
-    _count?: true | GroupCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: GroupMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: GroupMaxAggregateInputType
-  }
-
-  export type GetGroupAggregateType<T extends GroupAggregateArgs> = {
-        [P in keyof T & keyof AggregateGroup]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateGroup[P]>
-      : GetScalarType<T[P], AggregateGroup[P]>
-  }
-
-
-
-
-  export type GroupGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GroupWhereInput
-    orderBy?: GroupOrderByWithAggregationInput | GroupOrderByWithAggregationInput[]
-    by: GroupScalarFieldEnum[] | GroupScalarFieldEnum
-    having?: GroupScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: GroupCountAggregateInputType | true
-    _min?: GroupMinAggregateInputType
-    _max?: GroupMaxAggregateInputType
-  }
-
-  export type GroupGroupByOutputType = {
-    id: string
-    _count: GroupCountAggregateOutputType | null
-    _min: GroupMinAggregateOutputType | null
-    _max: GroupMaxAggregateOutputType | null
-  }
-
-  type GetGroupGroupByPayload<T extends GroupGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<GroupGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof GroupGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], GroupGroupByOutputType[P]>
-            : GetScalarType<T[P], GroupGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type GroupSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    users?: boolean | Group$usersArgs<ExtArgs>
-    gruopMessages?: boolean | Group$gruopMessagesArgs<ExtArgs>
-    _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["group"]>
-
-  export type GroupSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-  }, ExtArgs["result"]["group"]>
-
-  export type GroupSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-  }, ExtArgs["result"]["group"]>
-
-  export type GroupSelectScalar = {
-    id?: boolean
-  }
-
-  export type GroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id", ExtArgs["result"]["group"]>
-  export type GroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    users?: boolean | Group$usersArgs<ExtArgs>
-    gruopMessages?: boolean | Group$gruopMessagesArgs<ExtArgs>
-    _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type GroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type GroupIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-
-  export type $GroupPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Group"
-    objects: {
-      users: Prisma.$UserPayload<ExtArgs>[]
-      gruopMessages: Prisma.$GroupMessagePayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-    }, ExtArgs["result"]["group"]>
-    composites: {}
-  }
-
-  type GroupGetPayload<S extends boolean | null | undefined | GroupDefaultArgs> = $Result.GetResult<Prisma.$GroupPayload, S>
-
-  type GroupCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<GroupFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: GroupCountAggregateInputType | true
-    }
-
-  export interface GroupDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Group'], meta: { name: 'Group' } }
-    /**
-     * Find zero or one Group that matches the filter.
-     * @param {GroupFindUniqueArgs} args - Arguments to find a Group
-     * @example
-     * // Get one Group
-     * const group = await prisma.group.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends GroupFindUniqueArgs>(args: SelectSubset<T, GroupFindUniqueArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Group that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {GroupFindUniqueOrThrowArgs} args - Arguments to find a Group
-     * @example
-     * // Get one Group
-     * const group = await prisma.group.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends GroupFindUniqueOrThrowArgs>(args: SelectSubset<T, GroupFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Group that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupFindFirstArgs} args - Arguments to find a Group
-     * @example
-     * // Get one Group
-     * const group = await prisma.group.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends GroupFindFirstArgs>(args?: SelectSubset<T, GroupFindFirstArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Group that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupFindFirstOrThrowArgs} args - Arguments to find a Group
-     * @example
-     * // Get one Group
-     * const group = await prisma.group.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends GroupFindFirstOrThrowArgs>(args?: SelectSubset<T, GroupFindFirstOrThrowArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Groups that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Groups
-     * const groups = await prisma.group.findMany()
-     * 
-     * // Get first 10 Groups
-     * const groups = await prisma.group.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const groupWithIdOnly = await prisma.group.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends GroupFindManyArgs>(args?: SelectSubset<T, GroupFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Group.
-     * @param {GroupCreateArgs} args - Arguments to create a Group.
-     * @example
-     * // Create one Group
-     * const Group = await prisma.group.create({
-     *   data: {
-     *     // ... data to create a Group
-     *   }
-     * })
-     * 
-     */
-    create<T extends GroupCreateArgs>(args: SelectSubset<T, GroupCreateArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Groups.
-     * @param {GroupCreateManyArgs} args - Arguments to create many Groups.
-     * @example
-     * // Create many Groups
-     * const group = await prisma.group.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends GroupCreateManyArgs>(args?: SelectSubset<T, GroupCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many Groups and returns the data saved in the database.
-     * @param {GroupCreateManyAndReturnArgs} args - Arguments to create many Groups.
-     * @example
-     * // Create many Groups
-     * const group = await prisma.group.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Groups and only return the `id`
-     * const groupWithIdOnly = await prisma.group.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends GroupCreateManyAndReturnArgs>(args?: SelectSubset<T, GroupCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a Group.
-     * @param {GroupDeleteArgs} args - Arguments to delete one Group.
-     * @example
-     * // Delete one Group
-     * const Group = await prisma.group.delete({
-     *   where: {
-     *     // ... filter to delete one Group
-     *   }
-     * })
-     * 
-     */
-    delete<T extends GroupDeleteArgs>(args: SelectSubset<T, GroupDeleteArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Group.
-     * @param {GroupUpdateArgs} args - Arguments to update one Group.
-     * @example
-     * // Update one Group
-     * const group = await prisma.group.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends GroupUpdateArgs>(args: SelectSubset<T, GroupUpdateArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Groups.
-     * @param {GroupDeleteManyArgs} args - Arguments to filter Groups to delete.
-     * @example
-     * // Delete a few Groups
-     * const { count } = await prisma.group.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends GroupDeleteManyArgs>(args?: SelectSubset<T, GroupDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Groups.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Groups
-     * const group = await prisma.group.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends GroupUpdateManyArgs>(args: SelectSubset<T, GroupUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Groups and returns the data updated in the database.
-     * @param {GroupUpdateManyAndReturnArgs} args - Arguments to update many Groups.
-     * @example
-     * // Update many Groups
-     * const group = await prisma.group.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Groups and only return the `id`
-     * const groupWithIdOnly = await prisma.group.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends GroupUpdateManyAndReturnArgs>(args: SelectSubset<T, GroupUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one Group.
-     * @param {GroupUpsertArgs} args - Arguments to update or create a Group.
-     * @example
-     * // Update or create a Group
-     * const group = await prisma.group.upsert({
-     *   create: {
-     *     // ... data to create a Group
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Group we want to update
-     *   }
-     * })
-     */
-    upsert<T extends GroupUpsertArgs>(args: SelectSubset<T, GroupUpsertArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Groups.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupCountArgs} args - Arguments to filter Groups to count.
-     * @example
-     * // Count the number of Groups
-     * const count = await prisma.group.count({
-     *   where: {
-     *     // ... the filter for the Groups we want to count
-     *   }
-     * })
-    **/
-    count<T extends GroupCountArgs>(
-      args?: Subset<T, GroupCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], GroupCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Group.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends GroupAggregateArgs>(args: Subset<T, GroupAggregateArgs>): Prisma.PrismaPromise<GetGroupAggregateType<T>>
-
-    /**
-     * Group by Group.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {GroupGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends GroupGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: GroupGroupByArgs['orderBy'] }
-        : { orderBy?: GroupGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, GroupGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGroupGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the Group model
-   */
-  readonly fields: GroupFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for Group.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__GroupClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    users<T extends Group$usersArgs<ExtArgs> = {}>(args?: Subset<T, Group$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    gruopMessages<T extends Group$gruopMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Group$gruopMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the Group model
-   */
-  interface GroupFieldRefs {
-    readonly id: FieldRef<"Group", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * Group findUnique
-   */
-  export type GroupFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * Filter, which Group to fetch.
-     */
-    where: GroupWhereUniqueInput
-  }
-
-  /**
-   * Group findUniqueOrThrow
-   */
-  export type GroupFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * Filter, which Group to fetch.
-     */
-    where: GroupWhereUniqueInput
-  }
-
-  /**
-   * Group findFirst
-   */
-  export type GroupFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * Filter, which Group to fetch.
-     */
-    where?: GroupWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Groups to fetch.
-     */
-    orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Groups.
-     */
-    cursor?: GroupWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Groups from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Groups.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Groups.
-     */
-    distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
-  }
-
-  /**
-   * Group findFirstOrThrow
-   */
-  export type GroupFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * Filter, which Group to fetch.
-     */
-    where?: GroupWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Groups to fetch.
-     */
-    orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Groups.
-     */
-    cursor?: GroupWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Groups from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Groups.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Groups.
-     */
-    distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
-  }
-
-  /**
-   * Group findMany
-   */
-  export type GroupFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * Filter, which Groups to fetch.
-     */
-    where?: GroupWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Groups to fetch.
-     */
-    orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing Groups.
-     */
-    cursor?: GroupWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Groups from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Groups.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Groups.
-     */
-    distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
-  }
-
-  /**
-   * Group create
-   */
-  export type GroupCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * The data needed to create a Group.
-     */
-    data?: XOR<GroupCreateInput, GroupUncheckedCreateInput>
-  }
-
-  /**
-   * Group createMany
-   */
-  export type GroupCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many Groups.
-     */
-    data: GroupCreateManyInput | GroupCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Group createManyAndReturn
-   */
-  export type GroupCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * The data used to create many Groups.
-     */
-    data: GroupCreateManyInput | GroupCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Group update
-   */
-  export type GroupUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * The data needed to update a Group.
-     */
-    data: XOR<GroupUpdateInput, GroupUncheckedUpdateInput>
-    /**
-     * Choose, which Group to update.
-     */
-    where: GroupWhereUniqueInput
-  }
-
-  /**
-   * Group updateMany
-   */
-  export type GroupUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Groups.
-     */
-    data: XOR<GroupUpdateManyMutationInput, GroupUncheckedUpdateManyInput>
-    /**
-     * Filter which Groups to update
-     */
-    where?: GroupWhereInput
-    /**
-     * Limit how many Groups to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Group updateManyAndReturn
-   */
-  export type GroupUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * The data used to update Groups.
-     */
-    data: XOR<GroupUpdateManyMutationInput, GroupUncheckedUpdateManyInput>
-    /**
-     * Filter which Groups to update
-     */
-    where?: GroupWhereInput
-    /**
-     * Limit how many Groups to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Group upsert
-   */
-  export type GroupUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * The filter to search for the Group to update in case it exists.
-     */
-    where: GroupWhereUniqueInput
-    /**
-     * In case the Group found by the `where` argument doesn't exist, create a new Group with this data.
-     */
-    create: XOR<GroupCreateInput, GroupUncheckedCreateInput>
-    /**
-     * In case the Group was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<GroupUpdateInput, GroupUncheckedUpdateInput>
-  }
-
-  /**
-   * Group delete
-   */
-  export type GroupDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-    /**
-     * Filter which Group to delete.
-     */
-    where: GroupWhereUniqueInput
-  }
-
-  /**
-   * Group deleteMany
-   */
-  export type GroupDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Groups to delete
-     */
-    where?: GroupWhereInput
-    /**
-     * Limit how many Groups to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * Group.users
-   */
-  export type Group$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the User
-     */
-    select?: UserSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the User
-     */
-    omit?: UserOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UserInclude<ExtArgs> | null
-    where?: UserWhereInput
-    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
-    cursor?: UserWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
-  }
-
-  /**
-   * Group.gruopMessages
-   */
-  export type Group$gruopMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the GroupMessage
-     */
-    select?: GroupMessageSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the GroupMessage
-     */
-    omit?: GroupMessageOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupMessageInclude<ExtArgs> | null
-    where?: GroupMessageWhereInput
-    orderBy?: GroupMessageOrderByWithRelationInput | GroupMessageOrderByWithRelationInput[]
-    cursor?: GroupMessageWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: GroupMessageScalarFieldEnum | GroupMessageScalarFieldEnum[]
-  }
-
-  /**
-   * Group without action
-   */
-  export type GroupDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Group
-     */
-    select?: GroupSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Group
-     */
-    omit?: GroupOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: GroupInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Enums
    */
 
@@ -5688,28 +3300,11 @@ export namespace Prisma {
     createdAt: 'createdAt',
     content: 'content',
     authorId: 'authorId',
-    recipientId: 'recipientId'
+    recipientId: 'recipientId',
+    kind: 'kind'
   };
 
   export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
-
-
-  export const GroupMessageScalarFieldEnum: {
-    id: 'id',
-    createdAt: 'createdAt',
-    content: 'content',
-    authorId: 'authorId',
-    groupId: 'groupId'
-  };
-
-  export type GroupMessageScalarFieldEnum = (typeof GroupMessageScalarFieldEnum)[keyof typeof GroupMessageScalarFieldEnum]
-
-
-  export const GroupScalarFieldEnum: {
-    id: 'id'
-  };
-
-  export type GroupScalarFieldEnum = (typeof GroupScalarFieldEnum)[keyof typeof GroupScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -5770,6 +3365,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Kind'
+   */
+  export type EnumKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Kind'>
+    
+
+
+  /**
+   * Reference to a field of type 'Kind[]'
+   */
+  export type ListEnumKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Kind[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -5799,8 +3408,6 @@ export namespace Prisma {
     profilePicUrl?: StringNullableFilter<"User"> | string | null
     messagesSent?: MessageListRelationFilter
     messagesReceived?: MessageListRelationFilter
-    groups?: GroupListRelationFilter
-    groupMessagesSent?: GroupMessageListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -5813,8 +3420,6 @@ export namespace Prisma {
     profilePicUrl?: SortOrderInput | SortOrder
     messagesSent?: MessageOrderByRelationAggregateInput
     messagesReceived?: MessageOrderByRelationAggregateInput
-    groups?: GroupOrderByRelationAggregateInput
-    groupMessagesSent?: GroupMessageOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -5830,8 +3435,6 @@ export namespace Prisma {
     profilePicUrl?: StringNullableFilter<"User"> | string | null
     messagesSent?: MessageListRelationFilter
     messagesReceived?: MessageListRelationFilter
-    groups?: GroupListRelationFilter
-    groupMessagesSent?: GroupMessageListRelationFilter
   }, "id" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -5869,6 +3472,7 @@ export namespace Prisma {
     content?: StringFilter<"Message"> | string
     authorId?: StringFilter<"Message"> | string
     recipientId?: StringFilter<"Message"> | string
+    kind?: EnumKindFilter<"Message"> | $Enums.Kind
     author?: XOR<UserScalarRelationFilter, UserWhereInput>
     recipient?: XOR<UserScalarRelationFilter, UserWhereInput>
   }
@@ -5879,6 +3483,7 @@ export namespace Prisma {
     content?: SortOrder
     authorId?: SortOrder
     recipientId?: SortOrder
+    kind?: SortOrder
     author?: UserOrderByWithRelationInput
     recipient?: UserOrderByWithRelationInput
   }
@@ -5892,6 +3497,7 @@ export namespace Prisma {
     content?: StringFilter<"Message"> | string
     authorId?: StringFilter<"Message"> | string
     recipientId?: StringFilter<"Message"> | string
+    kind?: EnumKindFilter<"Message"> | $Enums.Kind
     author?: XOR<UserScalarRelationFilter, UserWhereInput>
     recipient?: XOR<UserScalarRelationFilter, UserWhereInput>
   }, "id">
@@ -5902,6 +3508,7 @@ export namespace Prisma {
     content?: SortOrder
     authorId?: SortOrder
     recipientId?: SortOrder
+    kind?: SortOrder
     _count?: MessageCountOrderByAggregateInput
     _max?: MessageMaxOrderByAggregateInput
     _min?: MessageMinOrderByAggregateInput
@@ -5916,102 +3523,7 @@ export namespace Prisma {
     content?: StringWithAggregatesFilter<"Message"> | string
     authorId?: StringWithAggregatesFilter<"Message"> | string
     recipientId?: StringWithAggregatesFilter<"Message"> | string
-  }
-
-  export type GroupMessageWhereInput = {
-    AND?: GroupMessageWhereInput | GroupMessageWhereInput[]
-    OR?: GroupMessageWhereInput[]
-    NOT?: GroupMessageWhereInput | GroupMessageWhereInput[]
-    id?: StringFilter<"GroupMessage"> | string
-    createdAt?: DateTimeFilter<"GroupMessage"> | Date | string
-    content?: StringFilter<"GroupMessage"> | string
-    authorId?: StringFilter<"GroupMessage"> | string
-    groupId?: StringFilter<"GroupMessage"> | string
-    author?: XOR<UserScalarRelationFilter, UserWhereInput>
-    group?: XOR<GroupScalarRelationFilter, GroupWhereInput>
-  }
-
-  export type GroupMessageOrderByWithRelationInput = {
-    id?: SortOrder
-    createdAt?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
-    groupId?: SortOrder
-    author?: UserOrderByWithRelationInput
-    group?: GroupOrderByWithRelationInput
-  }
-
-  export type GroupMessageWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: GroupMessageWhereInput | GroupMessageWhereInput[]
-    OR?: GroupMessageWhereInput[]
-    NOT?: GroupMessageWhereInput | GroupMessageWhereInput[]
-    createdAt?: DateTimeFilter<"GroupMessage"> | Date | string
-    content?: StringFilter<"GroupMessage"> | string
-    authorId?: StringFilter<"GroupMessage"> | string
-    groupId?: StringFilter<"GroupMessage"> | string
-    author?: XOR<UserScalarRelationFilter, UserWhereInput>
-    group?: XOR<GroupScalarRelationFilter, GroupWhereInput>
-  }, "id">
-
-  export type GroupMessageOrderByWithAggregationInput = {
-    id?: SortOrder
-    createdAt?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
-    groupId?: SortOrder
-    _count?: GroupMessageCountOrderByAggregateInput
-    _max?: GroupMessageMaxOrderByAggregateInput
-    _min?: GroupMessageMinOrderByAggregateInput
-  }
-
-  export type GroupMessageScalarWhereWithAggregatesInput = {
-    AND?: GroupMessageScalarWhereWithAggregatesInput | GroupMessageScalarWhereWithAggregatesInput[]
-    OR?: GroupMessageScalarWhereWithAggregatesInput[]
-    NOT?: GroupMessageScalarWhereWithAggregatesInput | GroupMessageScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"GroupMessage"> | string
-    createdAt?: DateTimeWithAggregatesFilter<"GroupMessage"> | Date | string
-    content?: StringWithAggregatesFilter<"GroupMessage"> | string
-    authorId?: StringWithAggregatesFilter<"GroupMessage"> | string
-    groupId?: StringWithAggregatesFilter<"GroupMessage"> | string
-  }
-
-  export type GroupWhereInput = {
-    AND?: GroupWhereInput | GroupWhereInput[]
-    OR?: GroupWhereInput[]
-    NOT?: GroupWhereInput | GroupWhereInput[]
-    id?: StringFilter<"Group"> | string
-    users?: UserListRelationFilter
-    gruopMessages?: GroupMessageListRelationFilter
-  }
-
-  export type GroupOrderByWithRelationInput = {
-    id?: SortOrder
-    users?: UserOrderByRelationAggregateInput
-    gruopMessages?: GroupMessageOrderByRelationAggregateInput
-  }
-
-  export type GroupWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: GroupWhereInput | GroupWhereInput[]
-    OR?: GroupWhereInput[]
-    NOT?: GroupWhereInput | GroupWhereInput[]
-    users?: UserListRelationFilter
-    gruopMessages?: GroupMessageListRelationFilter
-  }, "id">
-
-  export type GroupOrderByWithAggregationInput = {
-    id?: SortOrder
-    _count?: GroupCountOrderByAggregateInput
-    _max?: GroupMaxOrderByAggregateInput
-    _min?: GroupMinOrderByAggregateInput
-  }
-
-  export type GroupScalarWhereWithAggregatesInput = {
-    AND?: GroupScalarWhereWithAggregatesInput | GroupScalarWhereWithAggregatesInput[]
-    OR?: GroupScalarWhereWithAggregatesInput[]
-    NOT?: GroupScalarWhereWithAggregatesInput | GroupScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Group"> | string
+    kind?: EnumKindWithAggregatesFilter<"Message"> | $Enums.Kind
   }
 
   export type UserCreateInput = {
@@ -6024,8 +3536,6 @@ export namespace Prisma {
     profilePicUrl?: string | null
     messagesSent?: MessageCreateNestedManyWithoutAuthorInput
     messagesReceived?: MessageCreateNestedManyWithoutRecipientInput
-    groups?: GroupCreateNestedManyWithoutUsersInput
-    groupMessagesSent?: GroupMessageCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -6038,8 +3548,6 @@ export namespace Prisma {
     profilePicUrl?: string | null
     messagesSent?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     messagesReceived?: MessageUncheckedCreateNestedManyWithoutRecipientInput
-    groups?: GroupUncheckedCreateNestedManyWithoutUsersInput
-    groupMessagesSent?: GroupMessageUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUpdateInput = {
@@ -6052,8 +3560,6 @@ export namespace Prisma {
     profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messagesSent?: MessageUpdateManyWithoutAuthorNestedInput
     messagesReceived?: MessageUpdateManyWithoutRecipientNestedInput
-    groups?: GroupUpdateManyWithoutUsersNestedInput
-    groupMessagesSent?: GroupMessageUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -6066,8 +3572,6 @@ export namespace Prisma {
     profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messagesSent?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     messagesReceived?: MessageUncheckedUpdateManyWithoutRecipientNestedInput
-    groups?: GroupUncheckedUpdateManyWithoutUsersNestedInput
-    groupMessagesSent?: GroupMessageUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -6104,6 +3608,7 @@ export namespace Prisma {
     id?: string
     createdAt?: Date | string
     content: string
+    kind?: $Enums.Kind
     author: UserCreateNestedOneWithoutMessagesSentInput
     recipient: UserCreateNestedOneWithoutMessagesReceivedInput
   }
@@ -6114,12 +3619,14 @@ export namespace Prisma {
     content: string
     authorId: string
     recipientId: string
+    kind?: $Enums.Kind
   }
 
   export type MessageUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
     author?: UserUpdateOneRequiredWithoutMessagesSentNestedInput
     recipient?: UserUpdateOneRequiredWithoutMessagesReceivedNestedInput
   }
@@ -6130,6 +3637,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     authorId?: StringFieldUpdateOperationsInput | string
     recipientId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
   export type MessageCreateManyInput = {
@@ -6138,12 +3646,14 @@ export namespace Prisma {
     content: string
     authorId: string
     recipientId: string
+    kind?: $Enums.Kind
   }
 
   export type MessageUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
   export type MessageUncheckedUpdateManyInput = {
@@ -6152,96 +3662,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     authorId?: StringFieldUpdateOperationsInput | string
     recipientId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageCreateInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    author: UserCreateNestedOneWithoutGroupMessagesSentInput
-    group: GroupCreateNestedOneWithoutGruopMessagesInput
-  }
-
-  export type GroupMessageUncheckedCreateInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    authorId: string
-    groupId: string
-  }
-
-  export type GroupMessageUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    author?: UserUpdateOneRequiredWithoutGroupMessagesSentNestedInput
-    group?: GroupUpdateOneRequiredWithoutGruopMessagesNestedInput
-  }
-
-  export type GroupMessageUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
-    groupId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageCreateManyInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    authorId: string
-    groupId: string
-  }
-
-  export type GroupMessageUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
-    groupId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupCreateInput = {
-    id?: string
-    users?: UserCreateNestedManyWithoutGroupsInput
-    gruopMessages?: GroupMessageCreateNestedManyWithoutGroupInput
-  }
-
-  export type GroupUncheckedCreateInput = {
-    id?: string
-    users?: UserUncheckedCreateNestedManyWithoutGroupsInput
-    gruopMessages?: GroupMessageUncheckedCreateNestedManyWithoutGroupInput
-  }
-
-  export type GroupUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    users?: UserUpdateManyWithoutGroupsNestedInput
-    gruopMessages?: GroupMessageUpdateManyWithoutGroupNestedInput
-  }
-
-  export type GroupUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    users?: UserUncheckedUpdateManyWithoutGroupsNestedInput
-    gruopMessages?: GroupMessageUncheckedUpdateManyWithoutGroupNestedInput
-  }
-
-  export type GroupCreateManyInput = {
-    id?: string
-  }
-
-  export type GroupUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -6291,32 +3712,12 @@ export namespace Prisma {
     none?: MessageWhereInput
   }
 
-  export type GroupListRelationFilter = {
-    every?: GroupWhereInput
-    some?: GroupWhereInput
-    none?: GroupWhereInput
-  }
-
-  export type GroupMessageListRelationFilter = {
-    every?: GroupMessageWhereInput
-    some?: GroupMessageWhereInput
-    none?: GroupMessageWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
   export type MessageOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type GroupOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type GroupMessageOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -6400,6 +3801,13 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type EnumKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.Kind | EnumKindFieldRefInput<$PrismaModel>
+    in?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumKindFilter<$PrismaModel> | $Enums.Kind
+  }
+
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
@@ -6411,6 +3819,7 @@ export namespace Prisma {
     content?: SortOrder
     authorId?: SortOrder
     recipientId?: SortOrder
+    kind?: SortOrder
   }
 
   export type MessageMaxOrderByAggregateInput = {
@@ -6419,6 +3828,7 @@ export namespace Prisma {
     content?: SortOrder
     authorId?: SortOrder
     recipientId?: SortOrder
+    kind?: SortOrder
   }
 
   export type MessageMinOrderByAggregateInput = {
@@ -6427,57 +3837,17 @@ export namespace Prisma {
     content?: SortOrder
     authorId?: SortOrder
     recipientId?: SortOrder
+    kind?: SortOrder
   }
 
-  export type GroupScalarRelationFilter = {
-    is?: GroupWhereInput
-    isNot?: GroupWhereInput
-  }
-
-  export type GroupMessageCountOrderByAggregateInput = {
-    id?: SortOrder
-    createdAt?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
-    groupId?: SortOrder
-  }
-
-  export type GroupMessageMaxOrderByAggregateInput = {
-    id?: SortOrder
-    createdAt?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
-    groupId?: SortOrder
-  }
-
-  export type GroupMessageMinOrderByAggregateInput = {
-    id?: SortOrder
-    createdAt?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
-    groupId?: SortOrder
-  }
-
-  export type UserListRelationFilter = {
-    every?: UserWhereInput
-    some?: UserWhereInput
-    none?: UserWhereInput
-  }
-
-  export type UserOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type GroupCountOrderByAggregateInput = {
-    id?: SortOrder
-  }
-
-  export type GroupMaxOrderByAggregateInput = {
-    id?: SortOrder
-  }
-
-  export type GroupMinOrderByAggregateInput = {
-    id?: SortOrder
+  export type EnumKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Kind | EnumKindFieldRefInput<$PrismaModel>
+    in?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumKindWithAggregatesFilter<$PrismaModel> | $Enums.Kind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumKindFilter<$PrismaModel>
+    _max?: NestedEnumKindFilter<$PrismaModel>
   }
 
   export type MessageCreateNestedManyWithoutAuthorInput = {
@@ -6494,19 +3864,6 @@ export namespace Prisma {
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
-  export type GroupCreateNestedManyWithoutUsersInput = {
-    create?: XOR<GroupCreateWithoutUsersInput, GroupUncheckedCreateWithoutUsersInput> | GroupCreateWithoutUsersInput[] | GroupUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: GroupCreateOrConnectWithoutUsersInput | GroupCreateOrConnectWithoutUsersInput[]
-    connect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-  }
-
-  export type GroupMessageCreateNestedManyWithoutAuthorInput = {
-    create?: XOR<GroupMessageCreateWithoutAuthorInput, GroupMessageUncheckedCreateWithoutAuthorInput> | GroupMessageCreateWithoutAuthorInput[] | GroupMessageUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutAuthorInput | GroupMessageCreateOrConnectWithoutAuthorInput[]
-    createMany?: GroupMessageCreateManyAuthorInputEnvelope
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-  }
-
   export type MessageUncheckedCreateNestedManyWithoutAuthorInput = {
     create?: XOR<MessageCreateWithoutAuthorInput, MessageUncheckedCreateWithoutAuthorInput> | MessageCreateWithoutAuthorInput[] | MessageUncheckedCreateWithoutAuthorInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutAuthorInput | MessageCreateOrConnectWithoutAuthorInput[]
@@ -6519,19 +3876,6 @@ export namespace Prisma {
     connectOrCreate?: MessageCreateOrConnectWithoutRecipientInput | MessageCreateOrConnectWithoutRecipientInput[]
     createMany?: MessageCreateManyRecipientInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
-  }
-
-  export type GroupUncheckedCreateNestedManyWithoutUsersInput = {
-    create?: XOR<GroupCreateWithoutUsersInput, GroupUncheckedCreateWithoutUsersInput> | GroupCreateWithoutUsersInput[] | GroupUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: GroupCreateOrConnectWithoutUsersInput | GroupCreateOrConnectWithoutUsersInput[]
-    connect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-  }
-
-  export type GroupMessageUncheckedCreateNestedManyWithoutAuthorInput = {
-    create?: XOR<GroupMessageCreateWithoutAuthorInput, GroupMessageUncheckedCreateWithoutAuthorInput> | GroupMessageCreateWithoutAuthorInput[] | GroupMessageUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutAuthorInput | GroupMessageCreateOrConnectWithoutAuthorInput[]
-    createMany?: GroupMessageCreateManyAuthorInputEnvelope
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -6574,33 +3918,6 @@ export namespace Prisma {
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
   }
 
-  export type GroupUpdateManyWithoutUsersNestedInput = {
-    create?: XOR<GroupCreateWithoutUsersInput, GroupUncheckedCreateWithoutUsersInput> | GroupCreateWithoutUsersInput[] | GroupUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: GroupCreateOrConnectWithoutUsersInput | GroupCreateOrConnectWithoutUsersInput[]
-    upsert?: GroupUpsertWithWhereUniqueWithoutUsersInput | GroupUpsertWithWhereUniqueWithoutUsersInput[]
-    set?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    disconnect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    delete?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    connect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    update?: GroupUpdateWithWhereUniqueWithoutUsersInput | GroupUpdateWithWhereUniqueWithoutUsersInput[]
-    updateMany?: GroupUpdateManyWithWhereWithoutUsersInput | GroupUpdateManyWithWhereWithoutUsersInput[]
-    deleteMany?: GroupScalarWhereInput | GroupScalarWhereInput[]
-  }
-
-  export type GroupMessageUpdateManyWithoutAuthorNestedInput = {
-    create?: XOR<GroupMessageCreateWithoutAuthorInput, GroupMessageUncheckedCreateWithoutAuthorInput> | GroupMessageCreateWithoutAuthorInput[] | GroupMessageUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutAuthorInput | GroupMessageCreateOrConnectWithoutAuthorInput[]
-    upsert?: GroupMessageUpsertWithWhereUniqueWithoutAuthorInput | GroupMessageUpsertWithWhereUniqueWithoutAuthorInput[]
-    createMany?: GroupMessageCreateManyAuthorInputEnvelope
-    set?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    disconnect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    delete?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    update?: GroupMessageUpdateWithWhereUniqueWithoutAuthorInput | GroupMessageUpdateWithWhereUniqueWithoutAuthorInput[]
-    updateMany?: GroupMessageUpdateManyWithWhereWithoutAuthorInput | GroupMessageUpdateManyWithWhereWithoutAuthorInput[]
-    deleteMany?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
-  }
-
   export type MessageUncheckedUpdateManyWithoutAuthorNestedInput = {
     create?: XOR<MessageCreateWithoutAuthorInput, MessageUncheckedCreateWithoutAuthorInput> | MessageCreateWithoutAuthorInput[] | MessageUncheckedCreateWithoutAuthorInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutAuthorInput | MessageCreateOrConnectWithoutAuthorInput[]
@@ -6629,33 +3946,6 @@ export namespace Prisma {
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
   }
 
-  export type GroupUncheckedUpdateManyWithoutUsersNestedInput = {
-    create?: XOR<GroupCreateWithoutUsersInput, GroupUncheckedCreateWithoutUsersInput> | GroupCreateWithoutUsersInput[] | GroupUncheckedCreateWithoutUsersInput[]
-    connectOrCreate?: GroupCreateOrConnectWithoutUsersInput | GroupCreateOrConnectWithoutUsersInput[]
-    upsert?: GroupUpsertWithWhereUniqueWithoutUsersInput | GroupUpsertWithWhereUniqueWithoutUsersInput[]
-    set?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    disconnect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    delete?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    connect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-    update?: GroupUpdateWithWhereUniqueWithoutUsersInput | GroupUpdateWithWhereUniqueWithoutUsersInput[]
-    updateMany?: GroupUpdateManyWithWhereWithoutUsersInput | GroupUpdateManyWithWhereWithoutUsersInput[]
-    deleteMany?: GroupScalarWhereInput | GroupScalarWhereInput[]
-  }
-
-  export type GroupMessageUncheckedUpdateManyWithoutAuthorNestedInput = {
-    create?: XOR<GroupMessageCreateWithoutAuthorInput, GroupMessageUncheckedCreateWithoutAuthorInput> | GroupMessageCreateWithoutAuthorInput[] | GroupMessageUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutAuthorInput | GroupMessageCreateOrConnectWithoutAuthorInput[]
-    upsert?: GroupMessageUpsertWithWhereUniqueWithoutAuthorInput | GroupMessageUpsertWithWhereUniqueWithoutAuthorInput[]
-    createMany?: GroupMessageCreateManyAuthorInputEnvelope
-    set?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    disconnect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    delete?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    update?: GroupMessageUpdateWithWhereUniqueWithoutAuthorInput | GroupMessageUpdateWithWhereUniqueWithoutAuthorInput[]
-    updateMany?: GroupMessageUpdateManyWithWhereWithoutAuthorInput | GroupMessageUpdateManyWithWhereWithoutAuthorInput[]
-    deleteMany?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
-  }
-
   export type UserCreateNestedOneWithoutMessagesSentInput = {
     create?: XOR<UserCreateWithoutMessagesSentInput, UserUncheckedCreateWithoutMessagesSentInput>
     connectOrCreate?: UserCreateOrConnectWithoutMessagesSentInput
@@ -6666,6 +3956,10 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutMessagesReceivedInput, UserUncheckedCreateWithoutMessagesReceivedInput>
     connectOrCreate?: UserCreateOrConnectWithoutMessagesReceivedInput
     connect?: UserWhereUniqueInput
+  }
+
+  export type EnumKindFieldUpdateOperationsInput = {
+    set?: $Enums.Kind
   }
 
   export type UserUpdateOneRequiredWithoutMessagesSentNestedInput = {
@@ -6682,114 +3976,6 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutMessagesReceivedInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMessagesReceivedInput, UserUpdateWithoutMessagesReceivedInput>, UserUncheckedUpdateWithoutMessagesReceivedInput>
-  }
-
-  export type UserCreateNestedOneWithoutGroupMessagesSentInput = {
-    create?: XOR<UserCreateWithoutGroupMessagesSentInput, UserUncheckedCreateWithoutGroupMessagesSentInput>
-    connectOrCreate?: UserCreateOrConnectWithoutGroupMessagesSentInput
-    connect?: UserWhereUniqueInput
-  }
-
-  export type GroupCreateNestedOneWithoutGruopMessagesInput = {
-    create?: XOR<GroupCreateWithoutGruopMessagesInput, GroupUncheckedCreateWithoutGruopMessagesInput>
-    connectOrCreate?: GroupCreateOrConnectWithoutGruopMessagesInput
-    connect?: GroupWhereUniqueInput
-  }
-
-  export type UserUpdateOneRequiredWithoutGroupMessagesSentNestedInput = {
-    create?: XOR<UserCreateWithoutGroupMessagesSentInput, UserUncheckedCreateWithoutGroupMessagesSentInput>
-    connectOrCreate?: UserCreateOrConnectWithoutGroupMessagesSentInput
-    upsert?: UserUpsertWithoutGroupMessagesSentInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGroupMessagesSentInput, UserUpdateWithoutGroupMessagesSentInput>, UserUncheckedUpdateWithoutGroupMessagesSentInput>
-  }
-
-  export type GroupUpdateOneRequiredWithoutGruopMessagesNestedInput = {
-    create?: XOR<GroupCreateWithoutGruopMessagesInput, GroupUncheckedCreateWithoutGruopMessagesInput>
-    connectOrCreate?: GroupCreateOrConnectWithoutGruopMessagesInput
-    upsert?: GroupUpsertWithoutGruopMessagesInput
-    connect?: GroupWhereUniqueInput
-    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutGruopMessagesInput, GroupUpdateWithoutGruopMessagesInput>, GroupUncheckedUpdateWithoutGruopMessagesInput>
-  }
-
-  export type UserCreateNestedManyWithoutGroupsInput = {
-    create?: XOR<UserCreateWithoutGroupsInput, UserUncheckedCreateWithoutGroupsInput> | UserCreateWithoutGroupsInput[] | UserUncheckedCreateWithoutGroupsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutGroupsInput | UserCreateOrConnectWithoutGroupsInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-  }
-
-  export type GroupMessageCreateNestedManyWithoutGroupInput = {
-    create?: XOR<GroupMessageCreateWithoutGroupInput, GroupMessageUncheckedCreateWithoutGroupInput> | GroupMessageCreateWithoutGroupInput[] | GroupMessageUncheckedCreateWithoutGroupInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutGroupInput | GroupMessageCreateOrConnectWithoutGroupInput[]
-    createMany?: GroupMessageCreateManyGroupInputEnvelope
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-  }
-
-  export type UserUncheckedCreateNestedManyWithoutGroupsInput = {
-    create?: XOR<UserCreateWithoutGroupsInput, UserUncheckedCreateWithoutGroupsInput> | UserCreateWithoutGroupsInput[] | UserUncheckedCreateWithoutGroupsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutGroupsInput | UserCreateOrConnectWithoutGroupsInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-  }
-
-  export type GroupMessageUncheckedCreateNestedManyWithoutGroupInput = {
-    create?: XOR<GroupMessageCreateWithoutGroupInput, GroupMessageUncheckedCreateWithoutGroupInput> | GroupMessageCreateWithoutGroupInput[] | GroupMessageUncheckedCreateWithoutGroupInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutGroupInput | GroupMessageCreateOrConnectWithoutGroupInput[]
-    createMany?: GroupMessageCreateManyGroupInputEnvelope
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-  }
-
-  export type UserUpdateManyWithoutGroupsNestedInput = {
-    create?: XOR<UserCreateWithoutGroupsInput, UserUncheckedCreateWithoutGroupsInput> | UserCreateWithoutGroupsInput[] | UserUncheckedCreateWithoutGroupsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutGroupsInput | UserCreateOrConnectWithoutGroupsInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutGroupsInput | UserUpsertWithWhereUniqueWithoutGroupsInput[]
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutGroupsInput | UserUpdateWithWhereUniqueWithoutGroupsInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutGroupsInput | UserUpdateManyWithWhereWithoutGroupsInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
-  }
-
-  export type GroupMessageUpdateManyWithoutGroupNestedInput = {
-    create?: XOR<GroupMessageCreateWithoutGroupInput, GroupMessageUncheckedCreateWithoutGroupInput> | GroupMessageCreateWithoutGroupInput[] | GroupMessageUncheckedCreateWithoutGroupInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutGroupInput | GroupMessageCreateOrConnectWithoutGroupInput[]
-    upsert?: GroupMessageUpsertWithWhereUniqueWithoutGroupInput | GroupMessageUpsertWithWhereUniqueWithoutGroupInput[]
-    createMany?: GroupMessageCreateManyGroupInputEnvelope
-    set?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    disconnect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    delete?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    update?: GroupMessageUpdateWithWhereUniqueWithoutGroupInput | GroupMessageUpdateWithWhereUniqueWithoutGroupInput[]
-    updateMany?: GroupMessageUpdateManyWithWhereWithoutGroupInput | GroupMessageUpdateManyWithWhereWithoutGroupInput[]
-    deleteMany?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
-  }
-
-  export type UserUncheckedUpdateManyWithoutGroupsNestedInput = {
-    create?: XOR<UserCreateWithoutGroupsInput, UserUncheckedCreateWithoutGroupsInput> | UserCreateWithoutGroupsInput[] | UserUncheckedCreateWithoutGroupsInput[]
-    connectOrCreate?: UserCreateOrConnectWithoutGroupsInput | UserCreateOrConnectWithoutGroupsInput[]
-    upsert?: UserUpsertWithWhereUniqueWithoutGroupsInput | UserUpsertWithWhereUniqueWithoutGroupsInput[]
-    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
-    update?: UserUpdateWithWhereUniqueWithoutGroupsInput | UserUpdateWithWhereUniqueWithoutGroupsInput[]
-    updateMany?: UserUpdateManyWithWhereWithoutGroupsInput | UserUpdateManyWithWhereWithoutGroupsInput[]
-    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
-  }
-
-  export type GroupMessageUncheckedUpdateManyWithoutGroupNestedInput = {
-    create?: XOR<GroupMessageCreateWithoutGroupInput, GroupMessageUncheckedCreateWithoutGroupInput> | GroupMessageCreateWithoutGroupInput[] | GroupMessageUncheckedCreateWithoutGroupInput[]
-    connectOrCreate?: GroupMessageCreateOrConnectWithoutGroupInput | GroupMessageCreateOrConnectWithoutGroupInput[]
-    upsert?: GroupMessageUpsertWithWhereUniqueWithoutGroupInput | GroupMessageUpsertWithWhereUniqueWithoutGroupInput[]
-    createMany?: GroupMessageCreateManyGroupInputEnvelope
-    set?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    disconnect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    delete?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    connect?: GroupMessageWhereUniqueInput | GroupMessageWhereUniqueInput[]
-    update?: GroupMessageUpdateWithWhereUniqueWithoutGroupInput | GroupMessageUpdateWithWhereUniqueWithoutGroupInput[]
-    updateMany?: GroupMessageUpdateManyWithWhereWithoutGroupInput | GroupMessageUpdateManyWithWhereWithoutGroupInput[]
-    deleteMany?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -6901,10 +4087,28 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumKindFilter<$PrismaModel = never> = {
+    equals?: $Enums.Kind | EnumKindFieldRefInput<$PrismaModel>
+    in?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumKindFilter<$PrismaModel> | $Enums.Kind
+  }
+
+  export type NestedEnumKindWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Kind | EnumKindFieldRefInput<$PrismaModel>
+    in?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    notIn?: $Enums.Kind[] | ListEnumKindFieldRefInput<$PrismaModel>
+    not?: NestedEnumKindWithAggregatesFilter<$PrismaModel> | $Enums.Kind
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumKindFilter<$PrismaModel>
+    _max?: NestedEnumKindFilter<$PrismaModel>
+  }
+
   export type MessageCreateWithoutAuthorInput = {
     id?: string
     createdAt?: Date | string
     content: string
+    kind?: $Enums.Kind
     recipient: UserCreateNestedOneWithoutMessagesReceivedInput
   }
 
@@ -6913,6 +4117,7 @@ export namespace Prisma {
     createdAt?: Date | string
     content: string
     recipientId: string
+    kind?: $Enums.Kind
   }
 
   export type MessageCreateOrConnectWithoutAuthorInput = {
@@ -6929,6 +4134,7 @@ export namespace Prisma {
     id?: string
     createdAt?: Date | string
     content: string
+    kind?: $Enums.Kind
     author: UserCreateNestedOneWithoutMessagesSentInput
   }
 
@@ -6937,6 +4143,7 @@ export namespace Prisma {
     createdAt?: Date | string
     content: string
     authorId: string
+    kind?: $Enums.Kind
   }
 
   export type MessageCreateOrConnectWithoutRecipientInput = {
@@ -6946,45 +4153,6 @@ export namespace Prisma {
 
   export type MessageCreateManyRecipientInputEnvelope = {
     data: MessageCreateManyRecipientInput | MessageCreateManyRecipientInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type GroupCreateWithoutUsersInput = {
-    id?: string
-    gruopMessages?: GroupMessageCreateNestedManyWithoutGroupInput
-  }
-
-  export type GroupUncheckedCreateWithoutUsersInput = {
-    id?: string
-    gruopMessages?: GroupMessageUncheckedCreateNestedManyWithoutGroupInput
-  }
-
-  export type GroupCreateOrConnectWithoutUsersInput = {
-    where: GroupWhereUniqueInput
-    create: XOR<GroupCreateWithoutUsersInput, GroupUncheckedCreateWithoutUsersInput>
-  }
-
-  export type GroupMessageCreateWithoutAuthorInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    group: GroupCreateNestedOneWithoutGruopMessagesInput
-  }
-
-  export type GroupMessageUncheckedCreateWithoutAuthorInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    groupId: string
-  }
-
-  export type GroupMessageCreateOrConnectWithoutAuthorInput = {
-    where: GroupMessageWhereUniqueInput
-    create: XOR<GroupMessageCreateWithoutAuthorInput, GroupMessageUncheckedCreateWithoutAuthorInput>
-  }
-
-  export type GroupMessageCreateManyAuthorInputEnvelope = {
-    data: GroupMessageCreateManyAuthorInput | GroupMessageCreateManyAuthorInput[]
     skipDuplicates?: boolean
   }
 
@@ -7013,6 +4181,7 @@ export namespace Prisma {
     content?: StringFilter<"Message"> | string
     authorId?: StringFilter<"Message"> | string
     recipientId?: StringFilter<"Message"> | string
+    kind?: EnumKindFilter<"Message"> | $Enums.Kind
   }
 
   export type MessageUpsertWithWhereUniqueWithoutRecipientInput = {
@@ -7031,56 +4200,6 @@ export namespace Prisma {
     data: XOR<MessageUpdateManyMutationInput, MessageUncheckedUpdateManyWithoutRecipientInput>
   }
 
-  export type GroupUpsertWithWhereUniqueWithoutUsersInput = {
-    where: GroupWhereUniqueInput
-    update: XOR<GroupUpdateWithoutUsersInput, GroupUncheckedUpdateWithoutUsersInput>
-    create: XOR<GroupCreateWithoutUsersInput, GroupUncheckedCreateWithoutUsersInput>
-  }
-
-  export type GroupUpdateWithWhereUniqueWithoutUsersInput = {
-    where: GroupWhereUniqueInput
-    data: XOR<GroupUpdateWithoutUsersInput, GroupUncheckedUpdateWithoutUsersInput>
-  }
-
-  export type GroupUpdateManyWithWhereWithoutUsersInput = {
-    where: GroupScalarWhereInput
-    data: XOR<GroupUpdateManyMutationInput, GroupUncheckedUpdateManyWithoutUsersInput>
-  }
-
-  export type GroupScalarWhereInput = {
-    AND?: GroupScalarWhereInput | GroupScalarWhereInput[]
-    OR?: GroupScalarWhereInput[]
-    NOT?: GroupScalarWhereInput | GroupScalarWhereInput[]
-    id?: StringFilter<"Group"> | string
-  }
-
-  export type GroupMessageUpsertWithWhereUniqueWithoutAuthorInput = {
-    where: GroupMessageWhereUniqueInput
-    update: XOR<GroupMessageUpdateWithoutAuthorInput, GroupMessageUncheckedUpdateWithoutAuthorInput>
-    create: XOR<GroupMessageCreateWithoutAuthorInput, GroupMessageUncheckedCreateWithoutAuthorInput>
-  }
-
-  export type GroupMessageUpdateWithWhereUniqueWithoutAuthorInput = {
-    where: GroupMessageWhereUniqueInput
-    data: XOR<GroupMessageUpdateWithoutAuthorInput, GroupMessageUncheckedUpdateWithoutAuthorInput>
-  }
-
-  export type GroupMessageUpdateManyWithWhereWithoutAuthorInput = {
-    where: GroupMessageScalarWhereInput
-    data: XOR<GroupMessageUpdateManyMutationInput, GroupMessageUncheckedUpdateManyWithoutAuthorInput>
-  }
-
-  export type GroupMessageScalarWhereInput = {
-    AND?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
-    OR?: GroupMessageScalarWhereInput[]
-    NOT?: GroupMessageScalarWhereInput | GroupMessageScalarWhereInput[]
-    id?: StringFilter<"GroupMessage"> | string
-    createdAt?: DateTimeFilter<"GroupMessage"> | Date | string
-    content?: StringFilter<"GroupMessage"> | string
-    authorId?: StringFilter<"GroupMessage"> | string
-    groupId?: StringFilter<"GroupMessage"> | string
-  }
-
   export type UserCreateWithoutMessagesSentInput = {
     id?: string
     createdAt?: Date | string
@@ -7090,8 +4209,6 @@ export namespace Prisma {
     lastName?: string | null
     profilePicUrl?: string | null
     messagesReceived?: MessageCreateNestedManyWithoutRecipientInput
-    groups?: GroupCreateNestedManyWithoutUsersInput
-    groupMessagesSent?: GroupMessageCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMessagesSentInput = {
@@ -7103,8 +4220,6 @@ export namespace Prisma {
     lastName?: string | null
     profilePicUrl?: string | null
     messagesReceived?: MessageUncheckedCreateNestedManyWithoutRecipientInput
-    groups?: GroupUncheckedCreateNestedManyWithoutUsersInput
-    groupMessagesSent?: GroupMessageUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMessagesSentInput = {
@@ -7121,8 +4236,6 @@ export namespace Prisma {
     lastName?: string | null
     profilePicUrl?: string | null
     messagesSent?: MessageCreateNestedManyWithoutAuthorInput
-    groups?: GroupCreateNestedManyWithoutUsersInput
-    groupMessagesSent?: GroupMessageCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateWithoutMessagesReceivedInput = {
@@ -7134,8 +4247,6 @@ export namespace Prisma {
     lastName?: string | null
     profilePicUrl?: string | null
     messagesSent?: MessageUncheckedCreateNestedManyWithoutAuthorInput
-    groups?: GroupUncheckedCreateNestedManyWithoutUsersInput
-    groupMessagesSent?: GroupMessageUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserCreateOrConnectWithoutMessagesReceivedInput = {
@@ -7163,8 +4274,6 @@ export namespace Prisma {
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
     profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messagesReceived?: MessageUpdateManyWithoutRecipientNestedInput
-    groups?: GroupUpdateManyWithoutUsersNestedInput
-    groupMessagesSent?: GroupMessageUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMessagesSentInput = {
@@ -7176,8 +4285,6 @@ export namespace Prisma {
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
     profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messagesReceived?: MessageUncheckedUpdateManyWithoutRecipientNestedInput
-    groups?: GroupUncheckedUpdateManyWithoutUsersNestedInput
-    groupMessagesSent?: GroupMessageUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUpsertWithoutMessagesReceivedInput = {
@@ -7200,8 +4307,6 @@ export namespace Prisma {
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
     profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messagesSent?: MessageUpdateManyWithoutAuthorNestedInput
-    groups?: GroupUpdateManyWithoutUsersNestedInput
-    groupMessagesSent?: GroupMessageUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMessagesReceivedInput = {
@@ -7213,212 +4318,6 @@ export namespace Prisma {
     lastName?: NullableStringFieldUpdateOperationsInput | string | null
     profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
     messagesSent?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
-    groups?: GroupUncheckedUpdateManyWithoutUsersNestedInput
-    groupMessagesSent?: GroupMessageUncheckedUpdateManyWithoutAuthorNestedInput
-  }
-
-  export type UserCreateWithoutGroupMessagesSentInput = {
-    id?: string
-    createdAt?: Date | string
-    password: string
-    username: string
-    name: string
-    lastName?: string | null
-    profilePicUrl?: string | null
-    messagesSent?: MessageCreateNestedManyWithoutAuthorInput
-    messagesReceived?: MessageCreateNestedManyWithoutRecipientInput
-    groups?: GroupCreateNestedManyWithoutUsersInput
-  }
-
-  export type UserUncheckedCreateWithoutGroupMessagesSentInput = {
-    id?: string
-    createdAt?: Date | string
-    password: string
-    username: string
-    name: string
-    lastName?: string | null
-    profilePicUrl?: string | null
-    messagesSent?: MessageUncheckedCreateNestedManyWithoutAuthorInput
-    messagesReceived?: MessageUncheckedCreateNestedManyWithoutRecipientInput
-    groups?: GroupUncheckedCreateNestedManyWithoutUsersInput
-  }
-
-  export type UserCreateOrConnectWithoutGroupMessagesSentInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutGroupMessagesSentInput, UserUncheckedCreateWithoutGroupMessagesSentInput>
-  }
-
-  export type GroupCreateWithoutGruopMessagesInput = {
-    id?: string
-    users?: UserCreateNestedManyWithoutGroupsInput
-  }
-
-  export type GroupUncheckedCreateWithoutGruopMessagesInput = {
-    id?: string
-    users?: UserUncheckedCreateNestedManyWithoutGroupsInput
-  }
-
-  export type GroupCreateOrConnectWithoutGruopMessagesInput = {
-    where: GroupWhereUniqueInput
-    create: XOR<GroupCreateWithoutGruopMessagesInput, GroupUncheckedCreateWithoutGruopMessagesInput>
-  }
-
-  export type UserUpsertWithoutGroupMessagesSentInput = {
-    update: XOR<UserUpdateWithoutGroupMessagesSentInput, UserUncheckedUpdateWithoutGroupMessagesSentInput>
-    create: XOR<UserCreateWithoutGroupMessagesSentInput, UserUncheckedCreateWithoutGroupMessagesSentInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutGroupMessagesSentInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutGroupMessagesSentInput, UserUncheckedUpdateWithoutGroupMessagesSentInput>
-  }
-
-  export type UserUpdateWithoutGroupMessagesSentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    password?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    messagesSent?: MessageUpdateManyWithoutAuthorNestedInput
-    messagesReceived?: MessageUpdateManyWithoutRecipientNestedInput
-    groups?: GroupUpdateManyWithoutUsersNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutGroupMessagesSentInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    password?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    messagesSent?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
-    messagesReceived?: MessageUncheckedUpdateManyWithoutRecipientNestedInput
-    groups?: GroupUncheckedUpdateManyWithoutUsersNestedInput
-  }
-
-  export type GroupUpsertWithoutGruopMessagesInput = {
-    update: XOR<GroupUpdateWithoutGruopMessagesInput, GroupUncheckedUpdateWithoutGruopMessagesInput>
-    create: XOR<GroupCreateWithoutGruopMessagesInput, GroupUncheckedCreateWithoutGruopMessagesInput>
-    where?: GroupWhereInput
-  }
-
-  export type GroupUpdateToOneWithWhereWithoutGruopMessagesInput = {
-    where?: GroupWhereInput
-    data: XOR<GroupUpdateWithoutGruopMessagesInput, GroupUncheckedUpdateWithoutGruopMessagesInput>
-  }
-
-  export type GroupUpdateWithoutGruopMessagesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    users?: UserUpdateManyWithoutGroupsNestedInput
-  }
-
-  export type GroupUncheckedUpdateWithoutGruopMessagesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    users?: UserUncheckedUpdateManyWithoutGroupsNestedInput
-  }
-
-  export type UserCreateWithoutGroupsInput = {
-    id?: string
-    createdAt?: Date | string
-    password: string
-    username: string
-    name: string
-    lastName?: string | null
-    profilePicUrl?: string | null
-    messagesSent?: MessageCreateNestedManyWithoutAuthorInput
-    messagesReceived?: MessageCreateNestedManyWithoutRecipientInput
-    groupMessagesSent?: GroupMessageCreateNestedManyWithoutAuthorInput
-  }
-
-  export type UserUncheckedCreateWithoutGroupsInput = {
-    id?: string
-    createdAt?: Date | string
-    password: string
-    username: string
-    name: string
-    lastName?: string | null
-    profilePicUrl?: string | null
-    messagesSent?: MessageUncheckedCreateNestedManyWithoutAuthorInput
-    messagesReceived?: MessageUncheckedCreateNestedManyWithoutRecipientInput
-    groupMessagesSent?: GroupMessageUncheckedCreateNestedManyWithoutAuthorInput
-  }
-
-  export type UserCreateOrConnectWithoutGroupsInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutGroupsInput, UserUncheckedCreateWithoutGroupsInput>
-  }
-
-  export type GroupMessageCreateWithoutGroupInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    author: UserCreateNestedOneWithoutGroupMessagesSentInput
-  }
-
-  export type GroupMessageUncheckedCreateWithoutGroupInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    authorId: string
-  }
-
-  export type GroupMessageCreateOrConnectWithoutGroupInput = {
-    where: GroupMessageWhereUniqueInput
-    create: XOR<GroupMessageCreateWithoutGroupInput, GroupMessageUncheckedCreateWithoutGroupInput>
-  }
-
-  export type GroupMessageCreateManyGroupInputEnvelope = {
-    data: GroupMessageCreateManyGroupInput | GroupMessageCreateManyGroupInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UserUpsertWithWhereUniqueWithoutGroupsInput = {
-    where: UserWhereUniqueInput
-    update: XOR<UserUpdateWithoutGroupsInput, UserUncheckedUpdateWithoutGroupsInput>
-    create: XOR<UserCreateWithoutGroupsInput, UserUncheckedCreateWithoutGroupsInput>
-  }
-
-  export type UserUpdateWithWhereUniqueWithoutGroupsInput = {
-    where: UserWhereUniqueInput
-    data: XOR<UserUpdateWithoutGroupsInput, UserUncheckedUpdateWithoutGroupsInput>
-  }
-
-  export type UserUpdateManyWithWhereWithoutGroupsInput = {
-    where: UserScalarWhereInput
-    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutGroupsInput>
-  }
-
-  export type UserScalarWhereInput = {
-    AND?: UserScalarWhereInput | UserScalarWhereInput[]
-    OR?: UserScalarWhereInput[]
-    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
-    id?: StringFilter<"User"> | string
-    createdAt?: DateTimeFilter<"User"> | Date | string
-    password?: StringFilter<"User"> | string
-    username?: StringFilter<"User"> | string
-    name?: StringFilter<"User"> | string
-    lastName?: StringNullableFilter<"User"> | string | null
-    profilePicUrl?: StringNullableFilter<"User"> | string | null
-  }
-
-  export type GroupMessageUpsertWithWhereUniqueWithoutGroupInput = {
-    where: GroupMessageWhereUniqueInput
-    update: XOR<GroupMessageUpdateWithoutGroupInput, GroupMessageUncheckedUpdateWithoutGroupInput>
-    create: XOR<GroupMessageCreateWithoutGroupInput, GroupMessageUncheckedCreateWithoutGroupInput>
-  }
-
-  export type GroupMessageUpdateWithWhereUniqueWithoutGroupInput = {
-    where: GroupMessageWhereUniqueInput
-    data: XOR<GroupMessageUpdateWithoutGroupInput, GroupMessageUncheckedUpdateWithoutGroupInput>
-  }
-
-  export type GroupMessageUpdateManyWithWhereWithoutGroupInput = {
-    where: GroupMessageScalarWhereInput
-    data: XOR<GroupMessageUpdateManyMutationInput, GroupMessageUncheckedUpdateManyWithoutGroupInput>
   }
 
   export type MessageCreateManyAuthorInput = {
@@ -7426,6 +4325,7 @@ export namespace Prisma {
     createdAt?: Date | string
     content: string
     recipientId: string
+    kind?: $Enums.Kind
   }
 
   export type MessageCreateManyRecipientInput = {
@@ -7433,19 +4333,14 @@ export namespace Prisma {
     createdAt?: Date | string
     content: string
     authorId: string
-  }
-
-  export type GroupMessageCreateManyAuthorInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    groupId: string
+    kind?: $Enums.Kind
   }
 
   export type MessageUpdateWithoutAuthorInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
     recipient?: UserUpdateOneRequiredWithoutMessagesReceivedNestedInput
   }
 
@@ -7454,6 +4349,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
     recipientId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
   export type MessageUncheckedUpdateManyWithoutAuthorInput = {
@@ -7461,12 +4357,14 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
     recipientId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
   export type MessageUpdateWithoutRecipientInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
     author?: UserUpdateOneRequiredWithoutMessagesSentNestedInput
   }
 
@@ -7475,6 +4373,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
     authorId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
   export type MessageUncheckedUpdateManyWithoutRecipientInput = {
@@ -7482,105 +4381,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     content?: StringFieldUpdateOperationsInput | string
     authorId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupUpdateWithoutUsersInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gruopMessages?: GroupMessageUpdateManyWithoutGroupNestedInput
-  }
-
-  export type GroupUncheckedUpdateWithoutUsersInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    gruopMessages?: GroupMessageUncheckedUpdateManyWithoutGroupNestedInput
-  }
-
-  export type GroupUncheckedUpdateManyWithoutUsersInput = {
-    id?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    group?: GroupUpdateOneRequiredWithoutGruopMessagesNestedInput
-  }
-
-  export type GroupMessageUncheckedUpdateWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    groupId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageUncheckedUpdateManyWithoutAuthorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    groupId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageCreateManyGroupInput = {
-    id?: string
-    createdAt?: Date | string
-    content: string
-    authorId: string
-  }
-
-  export type UserUpdateWithoutGroupsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    password?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    messagesSent?: MessageUpdateManyWithoutAuthorNestedInput
-    messagesReceived?: MessageUpdateManyWithoutRecipientNestedInput
-    groupMessagesSent?: GroupMessageUpdateManyWithoutAuthorNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutGroupsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    password?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    messagesSent?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
-    messagesReceived?: MessageUncheckedUpdateManyWithoutRecipientNestedInput
-    groupMessagesSent?: GroupMessageUncheckedUpdateManyWithoutAuthorNestedInput
-  }
-
-  export type UserUncheckedUpdateManyWithoutGroupsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    password?: StringFieldUpdateOperationsInput | string
-    username?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    lastName?: NullableStringFieldUpdateOperationsInput | string | null
-    profilePicUrl?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type GroupMessageUpdateWithoutGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    author?: UserUpdateOneRequiredWithoutGroupMessagesSentNestedInput
-  }
-
-  export type GroupMessageUncheckedUpdateWithoutGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type GroupMessageUncheckedUpdateManyWithoutGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    content?: StringFieldUpdateOperationsInput | string
-    authorId?: StringFieldUpdateOperationsInput | string
+    kind?: EnumKindFieldUpdateOperationsInput | $Enums.Kind
   }
 
 

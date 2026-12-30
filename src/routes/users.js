@@ -13,13 +13,31 @@ const router = express.Router();
 
 router.get("/", isAuthenticated, async function (req, res) {
   try {
-    const { username } = req.query;
+    let { name, lastName, username } = req.query;
+
     let users = await prisma.user.findMany({
-      where: { username: { contains: username } },
+      select: {
+        id: true,
+        name: true,
+        lastName: true,
+        profilePicUrl: true,
+        username: true,
+      },
+      where: {
+        OR: [
+          { username: { contains: username } },
+          { name: { contains: name } },
+          { lastName: { contains: lastName } },
+        ],
+      },
     });
 
     users = users.map((user) => {
-      return { ...user, chatid: getChatRoom(user.id, req.user.id) };
+      return {
+        ...user,
+        chatId: getChatRoom(user.id, req.user.id),
+        connected: false,
+      };
     });
 
     res.json({ users });
@@ -69,7 +87,7 @@ router.post("/signup", upload.single("profilePic"), async (req, res) => {
     });
 
     if (req.file) {
-      const pathProfilePic = `${crypto.randomUUID()}/${req.file.originalname}`;
+      const pathProfilePic = `${user.id}/${req.file.originalname}`;
 
       await supabase.storage
         .from("profile-pics")
@@ -92,5 +110,78 @@ router.post("/signup", upload.single("profilePic"), async (req, res) => {
     throw err;
   }
 });
+
+router.put(
+  "/:id/",
+  isAuthenticated,
+  upload.single("profilePic"),
+  async (req, res) => {
+    if (req.params.id == req.user.id) {
+      let { username, name, lastName } = req.body;
+
+      if (req.file) {
+        const { data, error } = await supabase.storage
+          .from("profile-pics")
+          .list(req.user.id, {
+            limit: 100,
+            offset: 0,
+            sortBy: { column: "name", order: "asc" },
+          });
+        let fileName;
+
+        for (const item of data) {
+          if (item.id !== null) {
+            // It's a file
+            fileName = item.name;
+            break;
+          } else {
+            // It's a folder
+            console.log("Folder:", item.name);
+          }
+        }
+
+        let pathProfilePic = `${req.user.id}/${fileName}`;
+
+        await supabase.storage.from("profile-pics").remove([pathProfilePic]);
+
+        pathProfilePic = `${req.user.id}/${req.file.originalname}`;
+        await supabase.storage
+          .from("profile-pics")
+          .upload(pathProfilePic, req.file.buffer, {
+            contentType: req.file.mimetype,
+          });
+
+        const profilePicUrl = supabase.storage
+          .from("profile-pics")
+          .getPublicUrl(pathProfilePic);
+
+        let user = await prisma.user.update({
+          where: { id: req.user.id },
+          data: {
+            username,
+            name,
+            lastName,
+            profilePicUrl: profilePicUrl.data.publicUrl,
+          },
+        });
+        return res.json({ user });
+      } else {
+        let user = await prisma.user.update({
+          where: { id: req.user.id },
+          data: {
+            username,
+            name,
+            lastName,
+          },
+        });
+        return res.json({ user });
+      }
+    } else {
+      throw new errors.NotAllowed(
+        "You cannot update this user as you are not authenticated with the same id",
+      );
+    }
+  },
+);
 
 export default router;

@@ -135,19 +135,8 @@ exports.Prisma.MessageScalarFieldEnum = {
   createdAt: 'createdAt',
   content: 'content',
   authorId: 'authorId',
-  recipientId: 'recipientId'
-};
-
-exports.Prisma.GroupMessageScalarFieldEnum = {
-  id: 'id',
-  createdAt: 'createdAt',
-  content: 'content',
-  authorId: 'authorId',
-  groupId: 'groupId'
-};
-
-exports.Prisma.GroupScalarFieldEnum = {
-  id: 'id'
+  recipientId: 'recipientId',
+  kind: 'kind'
 };
 
 exports.Prisma.SortOrder = {
@@ -164,13 +153,14 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-
+exports.Kind = exports.$Enums.Kind = {
+  IMAGE: 'IMAGE',
+  TEXT: 'TEXT'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
-  Message: 'Message',
-  GroupMessage: 'GroupMessage',
-  Group: 'Group'
+  Message: 'Message'
 };
 
 /**

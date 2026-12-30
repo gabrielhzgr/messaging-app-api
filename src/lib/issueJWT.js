@@ -12,10 +12,14 @@ function issueJWT(user) {
   const iat = Date.now();
   const expiresIn = "7d";
   const PRIV_KEY = fs.readFileSync(pathToKey, "utf8");
-  const token = jwt.sign({ sub: user.id, iat }, PRIV_KEY, {
-    algorithm: "RS256",
-    expiresIn,
-  });
+  const token = jwt.sign(
+    { sub: user.id, iat, role: "authenticated" },
+    PRIV_KEY,
+    {
+      algorithm: "RS256",
+      expiresIn,
+    },
+  );
   return { token, iat, expiresIn };
 }
 

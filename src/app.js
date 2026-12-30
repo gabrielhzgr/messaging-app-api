@@ -12,6 +12,7 @@ import errors from "./errors/index.js";
 import routes from "./routes/index.js";
 import prisma from "./lib/prisma.js";
 import { hasAccessPriv } from "./lib/accessPrivRoom.js";
+import getChatRoom from "./lib/getChatRoom.js";
 
 const app = express();
 const server = createServer(app);
@@ -59,7 +60,7 @@ passport.use(
 );
 // === Routes ===
 app.use("/api/users", routes.users);
-app.use("/api/messages/", routes.messages);
+app.use("/api/messages", routes.messages);
 
 // === socket.io ====
 
@@ -76,60 +77,70 @@ io.on("connection", (socket) => {
   let { id, username, name, lastName, profilePicUrl } = socket.request.user;
   let user = { id, username, name, lastName, profilePicUrl };
 
-  socket.on("isOnline", () => {
-    io.emit("isOnline");
-  });
+  io.emit("askOnline"); // ask users already online to confirm
 
-  socket.on("active", (user) => {
-    io.emit("active", user); //if user asks tell im active
-  });
+  io.emit(`online_${user.id}`, user.id);
 
-  socket.on(`isUserOnline`, (id) => {
-    io.emit(`confirmOnline_${id}`);
-  });
+  socket.on("confirmOnline", (user) => {
+    if (socket.request.user.id == user.id) {
+      console.log("confirmOnline", user.username);
 
-  socket.on(`confirmOnline_${user.id}`, () => {
-    io.emit(`active_${user.id}`);
-  });
-
-  socket.on("disconnect", () => {
-    io.emit(`offline_${user.id}`, () => {
-      console.log(user.username);
-      console.log("User disconnected");
-    });
-
-    io.emit("offline", user);
+      io.emit("online", user); //confirm users who askedOnline this user is online
+    }
   });
 
   socket.on("joinPriv", (chatId) => {
-    if (hasAccessPriv(chatId, socket.request.user.id)) {
+    console.log("joinPriv", chatId);
+
+    if (hasAccessPriv(chatId, socket.request.user.id).allowed) {
       socket.join(chatId);
     }
   });
 
-  socket.on("chat", async (chatId, fromUser, toUser, message) => {
-    if (hasAccessPriv(chatId, socket.request.user.id)) {
-      const newMessage = await prisma.message.create({
-        data: {
-          content: message,
-          authorId: fromUser.id,
-          recipientId: toUser.id,
-        },
-      });
+  socket.on("askUserOnline", (id) => {
+    console.log("askUserOnline ", id);
+    io.emit(`askOnline_${id}`);
+  });
 
+  socket.on(`online_${user.id}`, () => {
+    //if asked about this user particularly confirm online
+    console.log("online particular", user.username);
+    io.emit(`online_${user.id}`);
+  });
+
+  socket.on("disconnect", () => {
+    console.log("Disconnecting", user.username);
+
+    socket.broadcast.emit(`offline_${user.id}`);
+    socket.broadcast.emit("offline", user);
+  });
+
+  socket.on("chat", async (chatId, fromUser, toUser, message, kind) => {
+    if (hasAccessPriv(chatId, socket.request.user.id).allowed) {
       socket.join(chatId);
 
       const sockets = await io.in(chatId).fetchSockets();
 
       if (sockets.length == 1) {
-        for (const socket of sockets) {
+        const allSockets = await io.fetchSockets();
+        for (const socket of allSockets) {
           if (socket.request.user.id == toUser.id) {
             socket.join(chatId);
           }
         }
       }
-
-      io.to(chatId).emit("chat", chatId, fromUser, toUser, newMessage);
+      if (kind == "TEXT") {
+        const newMessage = await prisma.message.create({
+          data: {
+            content: message,
+            authorId: fromUser.id,
+            recipientId: toUser.id,
+          },
+        });
+        io.to(chatId).emit("chat", chatId, fromUser, toUser, newMessage);
+      } else if (kind == "IMAGE") {
+        io.to(chatId).emit("chat", chatId, fromUser, toUser, message);
+      }
     }
   });
 });
@@ -142,7 +153,7 @@ app.use((req, res) => {
 // === err middleware ===
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
-  const message = err.statusCode ? err.message : "Internal server error";
+  const message = err.statusCode ? err.message : "Internal Server error";
   const name = err.statusCode ? err.name : "Internal Server error";
   console.log(err);
   res.status(statusCode).json({ error: message, name });
