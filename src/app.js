@@ -27,14 +27,7 @@ io.listen(server);
 app.use(morgan("combined"));
 
 // === cors ===
-app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", process.env["ORIGIN"]);
-  res.header("Access-Control-Allow-Credentials", "true");
-  res.header("Access-Control-Request-Headers", "Content-Type");
-  res.header("Access-Control-Allow-Headers", "Content-Type");
-  res.header("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
-  next();
-});
+app.use(cors());
 
 // === Body parsing ===
 
