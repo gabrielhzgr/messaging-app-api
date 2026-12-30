@@ -3,3 +3,5 @@ node_modules
 prisma-script.js
 src/generated/prisma
 *-script.js
+id_rsa_priv.pem
+id_rsa_pub.pem
